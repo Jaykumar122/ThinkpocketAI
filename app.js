@@ -107,7 +107,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const videoSteps = [
     {
       id: 'chat',
-      screen: 'assets/screenshots/qa_home_screen.png',
+      screen: 'assets/screenshots/qa_home_screen.webp',
       caption: '1/6: Serene Chat & X Design: likes, bookmarks, TTS voice, spark chips & live token streaming (50+ t/s)...',
       cursor: { top: '76%', left: '86%' },
       timeStart: 0,
@@ -116,7 +116,7 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     {
       id: 'search',
-      screen: 'assets/screenshots/qa_qwen_search.png',
+      screen: 'assets/screenshots/qa_qwen_search.webp',
       caption: '2/6: In-App Hugging Face Explorer: Live search & 1-tap download for Qwen, DeepSeek & SmolLM...',
       cursor: { top: '22%', left: '45%' },
       timeStart: 3,
@@ -124,7 +124,7 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     {
       id: 'studio',
-      screen: 'assets/screenshots/qa_create_studio_active.png',
+      screen: 'assets/screenshots/qa_create_studio_active.webp',
       caption: '3/6: 3-Engine Multimodal Studio: Qwen-Image 2.1 Turbo 7B DiT offline, Local SLM SVG, & AnimateDiff on GPU...',
       cursor: { top: '78%', left: '50%' },
       timeStart: 6,
@@ -132,7 +132,7 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     {
       id: 'models',
-      screen: 'assets/screenshots/qa_models_screen.png',
+      screen: 'assets/screenshots/qa_models_screen.webp',
       caption: '4/6: Dynamic RAM safety guard: 11.7 GB verified safe for 7B-8B Q4_K_M weights with 0 MB startup RAM...',
       cursor: { top: '23%', left: '50%' },
       timeStart: 9,
@@ -140,7 +140,7 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     {
       id: 'dashboard',
-      screen: 'assets/screenshots/qa_dashboard.png',
+      screen: 'assets/screenshots/qa_dashboard.webp',
       caption: '5/6: Unlimited Local AI & Telemetry: ZERO LIMITS, no daily quotas, AVX2 acceleration, 0 KB to cloud...',
       cursor: { top: '35%', left: '68%' },
       timeStart: 12,
@@ -148,7 +148,7 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     {
       id: 'vault',
-      screen: 'assets/screenshots/qa_vault_screen.png',
+      screen: 'assets/screenshots/qa_vault_screen.webp',
       caption: '6/6: Pocket Vault & 100% Offline RAG: 384-D Vector DB cosine index & 1-tap "Chat with Doc"...',
       cursor: { top: '34%', left: '38%' },
       timeStart: 15,
@@ -254,8 +254,14 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Main 60FPS Video Animation Loop
+  let isPhoneShowcaseVisible = true;
+  let videoRafId = null;
+  let lastFormattedTime = '';
+
+  // Main 60FPS Video Animation Loop (Visibility-Gated)
   function videoTick(now) {
+    videoRafId = null;
+    if (!isPhoneShowcaseVisible || document.hidden) return;
     if (isVideoPlaying) {
       const delta = ((now - lastFrameTime) / 1000) * playbackSpeed;
       videoTime = (videoTime + delta) % totalDuration;
@@ -269,11 +275,15 @@ document.addEventListener('DOMContentLoaded', () => {
       if (trackFillCursor) trackFillCursor.style.width = `${progressPct.toFixed(1)}%`;
       if (timelineNeedle) timelineNeedle.style.left = `${progressPct.toFixed(1)}%`;
 
-      // Update timestamp text (mm:ss.SS)
+      // Update timestamp text (mm:ss.SS) only when changed
       if (timelineCurrTime) {
         const sec = Math.floor(videoTime);
         const centisec = Math.floor((videoTime - sec) * 100);
-        timelineCurrTime.textContent = `00:${sec < 10 ? '0' : ''}${sec}.${centisec < 10 ? '0' : ''}${centisec}`;
+        const formatted = `00:${sec < 10 ? '0' : ''}${sec}.${centisec < 10 ? '0' : ''}${centisec}`;
+        if (formatted !== lastFormattedTime) {
+          lastFormattedTime = formatted;
+          timelineCurrTime.textContent = formatted;
+        }
       }
 
       // Determine step
@@ -281,19 +291,43 @@ document.addEventListener('DOMContentLoaded', () => {
       setVideoStep(stepIdx);
     }
     lastFrameTime = now;
-    requestAnimationFrame(videoTick);
+    if (isVideoPlaying && isPhoneShowcaseVisible && !document.hidden) {
+      videoRafId = requestAnimationFrame(videoTick);
+    }
   }
 
-  requestAnimationFrame((now) => {
-    lastFrameTime = now;
-    requestAnimationFrame(videoTick);
-  });
+  function startVideoLoop() {
+    if (!videoRafId && isVideoPlaying && isPhoneShowcaseVisible && !document.hidden) {
+      lastFrameTime = performance.now();
+      videoRafId = requestAnimationFrame(videoTick);
+    }
+  }
+
+  if (phoneContainer && 'IntersectionObserver' in window) {
+    const htDockEl = document.getElementById('ht-dock');
+    const showcaseObs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        isPhoneShowcaseVisible = entry.isIntersecting;
+        if (htDockEl) {
+          htDockEl.classList.toggle('dock-visible-mobile', entry.isIntersecting);
+        }
+        if (isPhoneShowcaseVisible) {
+          startVideoLoop();
+          if (typeof wakePhysics3D === 'function') wakePhysics3D();
+        }
+      });
+    }, { threshold: 0.05 });
+    showcaseObs.observe(phoneContainer);
+  } else {
+    startVideoLoop();
+  }
 
   // Play / Pause Toggle
   if (timelineToggleBtn) {
     timelineToggleBtn.addEventListener('click', () => {
       isVideoPlaying = !isVideoPlaying;
       updatePlayButtonUI();
+      if (isVideoPlaying) startVideoLoop();
     });
   }
 
@@ -1034,34 +1068,38 @@ Your mobile device is running a true 8B parameter foundation model entirely offl
     });
   });
 
+  let scrubRafPending = false;
   function updateWordScrubbers() {
+    scrubRafPending = false;
+    const windowHeight = window.innerHeight;
+    const startTrigger = windowHeight * 0.85;
+    const endTrigger = windowHeight * 0.25;
+    const span = startTrigger - endTrigger;
+
     scrubHeadlines.forEach(headline => {
       // Exclude scrollytelling chapter cards as they are scrubbed by scrollytelling engine
       if (headline.closest('.scrolly-chapter-card')) return;
       const rect = headline.getBoundingClientRect();
-      const windowHeight = window.innerHeight;
+      if (rect.bottom < 0 || rect.top > windowHeight) return;
       
-      // Calculate scroll progress through the headline
-      const startTrigger = windowHeight * 0.85;
-      const endTrigger = windowHeight * 0.25;
-      
-      let progress = (startTrigger - rect.top) / (startTrigger - endTrigger);
+      let progress = (startTrigger - rect.top) / span;
       progress = Math.max(0, Math.min(1, progress));
       
       const words = headline.querySelectorAll('.scrub-word');
       const activeWordCount = Math.floor(progress * words.length);
       
       words.forEach((w, idx) => {
-        if (idx <= activeWordCount) {
-          w.classList.add('active');
-        } else {
-          w.classList.remove('active');
-        }
+        w.classList.toggle('active', idx <= activeWordCount);
       });
     });
   }
 
-  window.addEventListener('scroll', updateWordScrubbers, { passive: true });
+  window.addEventListener('scroll', () => {
+    if (!scrubRafPending) {
+      scrubRafPending = true;
+      requestAnimationFrame(updateWordScrubbers);
+    }
+  }, { passive: true });
   updateWordScrubbers();
 
   // =========================================================================
@@ -1094,6 +1132,13 @@ Your mobile device is running a true 8B parameter foundation model entirely offl
   let currentMouseTiltX = 0;
   let currentMouseTiltY = 0;
 
+  let physics3DRafId = null;
+  function wakePhysics3D() {
+    if (!physics3DRafId && ht3dPhone && isPhoneShowcaseVisible && !document.hidden) {
+      physics3DRafId = requestAnimationFrame(physics3DTick);
+    }
+  }
+
   function calculateScroll3DTargets() {
     if (currentAngleMode !== 'dynamic') return;
 
@@ -1108,6 +1153,7 @@ Your mobile device is running a true 8B parameter foundation model entirely offl
     targetTransY = progress * 42;
     targetTransZ = Math.sin(progress * Math.PI) * 45;
     targetScale = 1.0 + Math.sin(progress * Math.PI) * 0.03;
+    wakePhysics3D();
   }
 
   window.addEventListener('scroll', calculateScroll3DTargets, { passive: true });
@@ -1123,11 +1169,13 @@ Your mobile device is running a true 8B parameter foundation model entirely offl
 
       targetMouseTiltX = -y * 20;
       targetMouseTiltY = x * 24;
-    });
+      wakePhysics3D();
+    }, { passive: true });
 
     ht3dStage.addEventListener('mouseleave', () => {
       targetMouseTiltX = 0;
       targetMouseTiltY = 0;
+      wakePhysics3D();
     });
   }
 
@@ -1174,56 +1222,68 @@ Your mobile device is running a true 8B parameter foundation model entirely offl
           calculateScroll3DTargets();
           break;
       }
+      wakePhysics3D();
     });
   });
 
-  // Continuous 60/120FPS Damped Physics Loop
+  // Continuous 60/120FPS Damped Physics Loop (Settle & Visibility Gated)
   function physics3DTick() {
-    if (ht3dPhone) {
-      const lerpFactor = 0.085;
+    physics3DRafId = null;
+    if (!ht3dPhone || !isPhoneShowcaseVisible || document.hidden) return;
 
-      currentMouseTiltX += (targetMouseTiltX - currentMouseTiltX) * lerpFactor;
-      currentMouseTiltY += (targetMouseTiltY - currentMouseTiltY) * lerpFactor;
+    const lerpFactor = 0.085;
 
-      currentRotX += ((targetRotX + currentMouseTiltX) - currentRotX) * lerpFactor;
-      currentRotY += ((targetRotY + currentMouseTiltY) - currentRotY) * lerpFactor;
-      currentRotZ += (targetRotZ - currentRotZ) * lerpFactor;
-      currentTransY += (targetTransY - currentTransY) * lerpFactor;
-      currentTransZ += (targetTransZ - currentTransZ) * lerpFactor;
-      currentScale += (targetScale - currentScale) * lerpFactor;
+    currentMouseTiltX += (targetMouseTiltX - currentMouseTiltX) * lerpFactor;
+    currentMouseTiltY += (targetMouseTiltY - currentMouseTiltY) * lerpFactor;
 
-      ht3dPhone.style.transform = `rotateX(${currentRotX.toFixed(3)}deg) rotateY(${currentRotY.toFixed(3)}deg) rotateZ(${currentRotZ.toFixed(3)}deg) translateY(${currentTransY.toFixed(2)}px) translateZ(${currentTransZ.toFixed(2)}px) scale(${currentScale.toFixed(3)})`;
+    currentRotX += ((targetRotX + currentMouseTiltX) - currentRotX) * lerpFactor;
+    currentRotY += ((targetRotY + currentMouseTiltY) - currentRotY) * lerpFactor;
+    currentRotZ += (targetRotZ - currentRotZ) * lerpFactor;
+    currentTransY += (targetTransY - currentTransY) * lerpFactor;
+    currentTransZ += (targetTransZ - currentTransZ) * lerpFactor;
+    currentScale += (targetScale - currentScale) * lerpFactor;
 
-      // Specular Glare Shine Reacting to 3D Rotation
-      if (glareEl) {
-        const glarePos = 48 + (currentRotY * 1.4);
-        const glareOpacity = Math.min(0.65, Math.max(0.18, 0.28 + (Math.abs(currentRotY) / 50) * 0.35));
-        glareEl.style.background = `linear-gradient(${115 + currentRotY * 0.7}deg, rgba(255, 255, 255, ${glareOpacity.toFixed(2)}) 0%, rgba(255, 255, 255, 0) ${glarePos.toFixed(1)}%, rgba(99, 102, 241, 0.25) 100%)`;
-      }
+    ht3dPhone.style.transform = `rotateX(${currentRotX.toFixed(3)}deg) rotateY(${currentRotY.toFixed(3)}deg) rotateZ(${currentRotZ.toFixed(3)}deg) translateY(${currentTransY.toFixed(2)}px) translateZ(${currentTransZ.toFixed(2)}px) scale(${currentScale.toFixed(3)})`;
 
-      // Parallax Drift for 3D Orbital Tags
-      orbitalTags.forEach(tag => {
-        const depth = parseFloat(tag.dataset.depth) || 50;
-        const driftX = (currentRotY * (depth / 60)).toFixed(2);
-        const driftY = (-currentRotX * (depth / 80)).toFixed(2);
-        const driftZ = (depth * (currentScale)).toFixed(2);
-        tag.style.transform = `translate3d(${driftX}px, ${driftY}px, ${driftZ}px)`;
-      });
-
-      // Dynamic 3D Floor Shadow with Ambient Occlusion
-      const shadowEl = document.getElementById('phone-shadow-3d');
-      if (shadowEl) {
-        const shadowX = -currentRotY * 2.2;
-        const shadowScaleX = 1 + Math.abs(currentRotY) * 0.01;
-        const shadowOpacity = Math.max(0.3, 0.7 - Math.abs(currentRotX) * 0.01);
-        shadowEl.style.transform = `translateX(${shadowX.toFixed(1)}px) scaleX(${shadowScaleX.toFixed(2)})`;
-        shadowEl.style.opacity = shadowOpacity.toFixed(2);
-      }
+    // Specular Glare Shine Reacting to 3D Rotation
+    if (glareEl) {
+      const glarePos = 48 + (currentRotY * 1.4);
+      const glareOpacity = Math.min(0.65, Math.max(0.18, 0.28 + (Math.abs(currentRotY) / 50) * 0.35));
+      glareEl.style.background = `linear-gradient(${115 + currentRotY * 0.7}deg, rgba(255, 255, 255, ${glareOpacity.toFixed(2)}) 0%, rgba(255, 255, 255, 0) ${glarePos.toFixed(1)}%, rgba(99, 102, 241, 0.25) 100%)`;
     }
 
-    requestAnimationFrame(physics3DTick);
+    // Parallax Drift for 3D Orbital Tags
+    orbitalTags.forEach(tag => {
+      const depth = parseFloat(tag.dataset.depth) || 50;
+      const driftX = (currentRotY * (depth / 60)).toFixed(2);
+      const driftY = (-currentRotX * (depth / 80)).toFixed(2);
+      const driftZ = (depth * (currentScale)).toFixed(2);
+      tag.style.transform = `translate3d(${driftX}px, ${driftY}px, ${driftZ}px)`;
+    });
+
+    // Dynamic 3D Floor Shadow with Ambient Occlusion
+    const shadowEl = document.getElementById('phone-shadow-3d');
+    if (shadowEl) {
+      const shadowX = -currentRotY * 2.2;
+      const shadowScaleX = 1 + Math.abs(currentRotY) * 0.01;
+      const shadowOpacity = Math.max(0.3, 0.7 - Math.abs(currentRotX) * 0.01);
+      shadowEl.style.transform = `translateX(${shadowX.toFixed(1)}px) scaleX(${shadowScaleX.toFixed(2)})`;
+      shadowEl.style.opacity = shadowOpacity.toFixed(2);
+    }
+
+    const settled =
+      Math.abs((targetRotX + targetMouseTiltX) - currentRotX) < 0.02 &&
+      Math.abs((targetRotY + targetMouseTiltY) - currentRotY) < 0.02 &&
+      Math.abs(targetRotZ - currentRotZ) < 0.02 &&
+      Math.abs(targetTransY - currentTransY) < 0.05 &&
+      Math.abs(targetTransZ - currentTransZ) < 0.05 &&
+      Math.abs(targetScale - currentScale) < 0.001;
+
+    if (!settled) {
+      physics3DRafId = requestAnimationFrame(physics3DTick);
+    }
   }
-  requestAnimationFrame(physics3DTick);
+  wakePhysics3D();
 
   // =========================================================================
   // 11B. HUNGRY TIGER FULL-SCREEN STICKY 3D SCROLLYTELLING ENGINE (#scrolly-journey)
@@ -1257,7 +1317,7 @@ Your mobile device is running a true 8B parameter foundation model entirely offl
         transY: 0,
         scaleDesktop: 1.05,
         scaleMobile: 0.86,
-        screen: 'assets/screenshots/qa_home_screen.png',
+        screen: 'assets/screenshots/qa_home_screen.webp',
         watermark: 'SILICON SOVEREIGNTY',
         island: '✦ Snapdragon NPU • 48.2 t/s',
         halo: 'radial-gradient(circle, rgba(99, 102, 241, 0.32) 0%, rgba(168, 85, 247, 0.16) 45%, transparent 70%)',
@@ -1273,7 +1333,7 @@ Your mobile device is running a true 8B parameter foundation model entirely offl
         transY: 0,
         scaleDesktop: 1.08,
         scaleMobile: 0.86,
-        screen: 'assets/screenshots/qa_dashboard.png',
+        screen: 'assets/screenshots/qa_dashboard.webp',
         watermark: 'AIR-GAPPED PRIVACY',
         island: '🛡️ 0 KB Cloud • Air-Gapped',
         halo: 'radial-gradient(circle, rgba(16, 185, 129, 0.3) 0%, rgba(6, 182, 212, 0.16) 45%, transparent 70%)',
@@ -1289,7 +1349,7 @@ Your mobile device is running a true 8B parameter foundation model entirely offl
         transY: -10,
         scaleDesktop: 1.15,
         scaleMobile: 0.90,
-        screen: 'assets/screenshots/qa_models_screen.png',
+        screen: 'assets/screenshots/qa_models_screen.webp',
         watermark: 'STREAMING VELOCITY',
         island: '⚡ libllama.so • 52.4 t/s',
         halo: 'radial-gradient(circle, rgba(6, 182, 212, 0.3) 0%, rgba(99, 102, 241, 0.22) 45%, transparent 70%)',
@@ -1305,7 +1365,7 @@ Your mobile device is running a true 8B parameter foundation model entirely offl
         transY: 0,
         scaleDesktop: 1.08,
         scaleMobile: 0.86,
-        screen: 'assets/screenshots/qa_create_studio.png',
+        screen: 'assets/screenshots/qa_create_studio.webp',
         watermark: 'MULTIMODAL STUDIO',
         island: '🎨 MobileDiffusion Active',
         halo: 'radial-gradient(circle, rgba(236, 72, 153, 0.32) 0%, rgba(168, 85, 247, 0.18) 45%, transparent 70%)',
@@ -1339,6 +1399,26 @@ Your mobile device is running a true 8B parameter foundation model entirely offl
     let currScrollyMouseX = 0;
     let currScrollyMouseY = 0;
 
+    let isScrollyVisible = true;
+    let scrollyPhysicsRafId = null;
+    let lastScrollyTick = performance.now();
+    function wakeScrollyPhysics() {
+      if (!scrollyPhysicsRafId && isScrollyVisible && !document.hidden) {
+        lastScrollyTick = performance.now();
+        scrollyPhysicsRafId = requestAnimationFrame(scrollyPhysicsTick);
+      }
+    }
+
+    if ('IntersectionObserver' in window) {
+      const scrollyObs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          isScrollyVisible = entry.isIntersecting;
+          if (isScrollyVisible) wakeScrollyPhysics();
+        });
+      }, { threshold: 0.01 });
+      scrollyObs.observe(scrollySection);
+    }
+
     // Viewport mouse tracking for interactive tilt
     if (scrollyViewport) {
       scrollyViewport.addEventListener('mousemove', (e) => {
@@ -1347,11 +1427,13 @@ Your mobile device is running a true 8B parameter foundation model entirely offl
         const ny = (e.clientY - rect.top) / rect.height - 0.5;
         scrollyMouseTiltX = -ny * 16;
         scrollyMouseTiltY = nx * 18;
+        wakeScrollyPhysics();
       }, { passive: true });
 
       scrollyViewport.addEventListener('mouseleave', () => {
         scrollyMouseTiltX = 0;
         scrollyMouseTiltY = 0;
+        wakeScrollyPhysics();
       });
     }
 
@@ -1466,9 +1548,19 @@ Your mobile device is running a true 8B parameter foundation model entirely offl
           w.classList.toggle('active', i <= count);
         });
       }
+      wakeScrollyPhysics();
     }
 
-    window.addEventListener('scroll', updateScrollytelling, { passive: true });
+    let scrollyScrollRaf = false;
+    window.addEventListener('scroll', () => {
+      if (!scrollyScrollRaf) {
+        scrollyScrollRaf = true;
+        requestAnimationFrame(() => {
+          scrollyScrollRaf = false;
+          updateScrollytelling();
+        });
+      }
+    }, { passive: true });
     window.addEventListener('resize', updateScrollytelling, { passive: true });
     updateScrollytelling();
 
@@ -1491,9 +1583,11 @@ Your mobile device is running a true 8B parameter foundation model entirely offl
       });
     });
 
-    // 60/120FPS Damped Momentum Physics Loop for Scrolly Phone (ProMotion 120Hz Adaptive)
-    let lastScrollyTick = performance.now();
+    // 60/120FPS Damped Momentum Physics Loop for Scrolly Phone (Settle & Visibility Gated)
     function scrollyPhysicsTick(now) {
+      scrollyPhysicsRafId = null;
+      if (!isScrollyVisible || document.hidden) return;
+
       const deltaMs = now ? (now - lastScrollyTick) : 16.667;
       lastScrollyTick = now || performance.now();
       const dt = Math.min(32, Math.max(8, deltaMs)) / 16.667;
@@ -1527,27 +1621,48 @@ Your mobile device is running a true 8B parameter foundation model entirely offl
         scrollyShadow.style.opacity = shadowOpacity.toFixed(2);
       }
 
-      requestAnimationFrame(scrollyPhysicsTick);
+      const settled =
+        Math.abs((targetScrollyRotX + scrollyMouseTiltX) - currentScrollyRotX) < 0.02 &&
+        Math.abs((targetScrollyRotY + scrollyMouseTiltY) - currentScrollyRotY) < 0.02 &&
+        Math.abs(targetScrollyRotZ - currentScrollyRotZ) < 0.02 &&
+        Math.abs(targetScrollyTransX - currentScrollyTransX) < 0.05 &&
+        Math.abs(targetScrollyTransY - currentScrollyTransY) < 0.05 &&
+        Math.abs(targetScrollyScale - currentScrollyScale) < 0.001;
+
+      if (!settled) {
+        scrollyPhysicsRafId = requestAnimationFrame(scrollyPhysicsTick);
+      }
     }
-    requestAnimationFrame(scrollyPhysicsTick);
+    wakeScrollyPhysics();
   }
 
   // =========================================================================
-  // 12. VIEWPORT SCROLL PROGRESS BAR
+  // 12. VIEWPORT SCROLL PROGRESS BAR (CACHED & RAF THROTTLED)
   // =========================================================================
   const scrollProgressBar = document.getElementById('ht-scroll-progress');
+  let cachedDocHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+  let progressRafPending = false;
+  window.addEventListener('resize', () => {
+    cachedDocHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+  }, { passive: true });
+
   function updateScrollProgress() {
+    progressRafPending = false;
     if (!scrollProgressBar) return;
     const scrollTop = window.scrollY || document.documentElement.scrollTop;
-    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+    const pct = Math.min(100, Math.max(0, (scrollTop / cachedDocHeight) * 100));
     scrollProgressBar.style.width = `${pct.toFixed(2)}%`;
   }
-  window.addEventListener('scroll', updateScrollProgress, { passive: true });
+  window.addEventListener('scroll', () => {
+    if (!progressRafPending) {
+      progressRafPending = true;
+      requestAnimationFrame(updateScrollProgress);
+    }
+  }, { passive: true });
   updateScrollProgress();
 
   // =========================================================================
-  // 13. AWWWARDS-GRADE FLUID MAGNETIC CURSOR
+  // 13. AWWWARDS-GRADE FLUID MAGNETIC CURSOR (SETTLE-GATED)
   // =========================================================================
   const cursorDot = document.getElementById('ht-cursor-dot');
   const cursorRing = document.getElementById('ht-cursor-ring');
@@ -1557,20 +1672,26 @@ Your mobile device is running a true 8B parameter foundation model entirely offl
     let mouseY = -100;
     let ringX = -100;
     let ringY = -100;
+    let cursorRafId = null;
+
+    function cursorTick() {
+      cursorRafId = null;
+      ringX += (mouseX - ringX) * 0.18;
+      ringY += (mouseY - ringY) * 0.18;
+      cursorRing.style.transform = `translate3d(${ringX.toFixed(2)}px, ${ringY.toFixed(2)}px, 0) translate(-50%, -50%)`;
+      if (Math.abs(mouseX - ringX) > 0.2 || Math.abs(mouseY - ringY) > 0.2) {
+        cursorRafId = requestAnimationFrame(cursorTick);
+      }
+    }
 
     window.addEventListener('mousemove', (e) => {
       mouseX = e.clientX;
       mouseY = e.clientY;
       cursorDot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%)`;
+      if (!cursorRafId) {
+        cursorRafId = requestAnimationFrame(cursorTick);
+      }
     }, { passive: true });
-
-    function cursorTick() {
-      ringX += (mouseX - ringX) * 0.18;
-      ringY += (mouseY - ringY) * 0.18;
-      cursorRing.style.transform = `translate3d(${ringX.toFixed(2)}px, ${ringY.toFixed(2)}px, 0) translate(-50%, -50%)`;
-      requestAnimationFrame(cursorTick);
-    }
-    requestAnimationFrame(cursorTick);
 
     // Expand Ring on Hover Over Interactive Targets
     const interactiveTargets = document.querySelectorAll('a, button, .screen-pill, .preset-chip, .sim-model-btn, .sim-spark, .faq-btn, .tour-card, .finish-pill');
@@ -1581,39 +1702,41 @@ Your mobile device is running a true 8B parameter foundation model entirely offl
   }
 
   // =========================================================================
-  // 14. INTERACTIVE 3D BENTO CARD TILT & SPECULAR SHEEN
+  // 14. INTERACTIVE 3D BENTO CARD TILT & SPECULAR SHEEN (DESKTOP ONLY)
   // =========================================================================
-  const interactiveCards = document.querySelectorAll('.glass-bento-card, .glass-card');
-  interactiveCards.forEach(card => {
-    // Inject dynamic specular glare layer if not present
-    if (!card.querySelector('.card-specular-glare')) {
-      const glare = document.createElement('div');
-      glare.className = 'card-specular-glare';
-      card.appendChild(glare);
-    }
+  if (typeof window.matchMedia === 'function' && window.matchMedia('(pointer: fine) and (hover: hover)').matches) {
+    const interactiveCards = document.querySelectorAll('.glass-bento-card, .glass-card');
+    interactiveCards.forEach(card => {
+      // Inject dynamic specular glare layer if not present
+      if (!card.querySelector('.card-specular-glare')) {
+        const glare = document.createElement('div');
+        glare.className = 'card-specular-glare';
+        card.appendChild(glare);
+      }
 
-    card.addEventListener('mousemove', (e) => {
-      const rect = card.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
 
-      // Update specular hotspot
-      card.style.setProperty('--mouse-x', `${x.toFixed(1)}px`);
-      card.style.setProperty('--mouse-y', `${y.toFixed(1)}px`);
+        // Update specular hotspot
+        card.style.setProperty('--mouse-x', `${x.toFixed(1)}px`);
+        card.style.setProperty('--mouse-y', `${y.toFixed(1)}px`);
 
-      // Gentle 3D perspective tilt
-      const centerX = rect.width / 2;
-      const centerY = rect.height / 2;
-      const tiltX = ((y - centerY) / centerY) * -5;
-      const tiltY = ((x - centerX) / centerX) * 5;
+        // Gentle 3D perspective tilt
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        const tiltX = ((y - centerY) / centerY) * -5;
+        const tiltY = ((x - centerX) / centerX) * 5;
 
-      card.style.transform = `perspective(800px) rotateX(${tiltX.toFixed(2)}deg) rotateY(${tiltY.toFixed(2)}deg) translateY(-2px)`;
+        card.style.transform = `perspective(800px) rotateX(${tiltX.toFixed(2)}deg) rotateY(${tiltY.toFixed(2)}deg) translateY(-2px)`;
+      });
+
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'perspective(800px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+      });
     });
-
-    card.addEventListener('mouseleave', () => {
-      card.style.transform = 'perspective(800px) rotateX(0deg) rotateY(0deg) translateY(0px)';
-    });
-  });
+  }
 
   // =========================================================================
   // 15. REAL-TIME RENDER FPS TELEMETRY COUNTER
@@ -1710,7 +1833,8 @@ Your mobile device is running a true 8B parameter foundation model entirely offl
     function resizeCanvas() {
       const heroSection = document.getElementById('hero');
       if (!heroSection) return;
-      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const isMobile = window.innerWidth < 768;
+      const dpr = Math.min(isMobile ? 1.5 : 2, window.devicePixelRatio || 1);
       const rectWidth = heroSection.offsetWidth;
       const rectHeight = heroSection.offsetHeight;
       width = rectWidth;
@@ -1725,7 +1849,8 @@ Your mobile device is running a true 8B parameter foundation model entirely offl
 
     function initParticles() {
       particles = [];
-      const count = Math.min(45, Math.floor((width * height) / 28000));
+      const maxParticles = window.innerWidth < 768 ? 16 : 36;
+      const count = Math.min(maxParticles, Math.floor((width * height) / 32000));
       for (let i = 0; i < count; i++) {
         particles.push({
           x: Math.random() * width,
@@ -1815,10 +1940,12 @@ Your mobile device is running a true 8B parameter foundation model entirely offl
   }
 
   // =========================================================================
-  // 20. GIANT EDITORIAL BACKGROUND PARALLAX WATERMARKS
+  // 20. GIANT EDITORIAL BACKGROUND PARALLAX WATERMARKS (RAF THROTTLED)
   // =========================================================================
   const watermarks = document.querySelectorAll('.giant-editorial-watermark');
+  let wmRafPending = false;
   function updateWatermarks() {
+    wmRafPending = false;
     const scrollY = window.scrollY;
     watermarks.forEach(wm => {
       const speed = parseFloat(wm.dataset.parallaxSpeed) || 0.1;
@@ -1826,7 +1953,12 @@ Your mobile device is running a true 8B parameter foundation model entirely offl
       wm.style.transform = `translateX(calc(-50% + ${transX}px))`;
     });
   }
-  window.addEventListener('scroll', updateWatermarks, { passive: true });
+  window.addEventListener('scroll', () => {
+    if (!wmRafPending) {
+      wmRafPending = true;
+      requestAnimationFrame(updateWatermarks);
+    }
+  }, { passive: true });
   updateWatermarks();
 
   // =========================================================================
@@ -1859,6 +1991,40 @@ Your mobile device is running a true 8B parameter foundation model entirely offl
     } else {
       window.addEventListener('deviceorientation', handleDeviceOrientation, { passive: true });
     }
+  }
+
+  // =========================================================================
+  // 22. GPU-COMPOSITED SCROLL-REVEAL ENGINE (ZERO ONGOING SCROLL COST)
+  // =========================================================================
+  const prefersReducedMotion = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!prefersReducedMotion && 'IntersectionObserver' in window) {
+    const revealTargets = document.querySelectorAll(
+      '#features .glass-bento-card, #models .glass-bento-card, #specs .glass-card, #showcase .tour-card, #faq .faq-item, #comparison .glass-card'
+    );
+
+    const revealObs = new IntersectionObserver((entries, obs) => {
+      let staggerIdx = 0;
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          el.style.transitionDelay = `${Math.min(staggerIdx * 55, 220)}ms`;
+          el.classList.add('ht-revealed');
+          staggerIdx++;
+          obs.unobserve(el);
+          setTimeout(() => {
+            el.style.transitionDelay = '';
+          }, 800);
+        }
+      });
+    }, { threshold: 0.06, rootMargin: '0px 0px -30px 0px' });
+
+    revealTargets.forEach(el => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top > window.innerHeight * 0.95) {
+        el.classList.add('ht-reveal-init');
+        revealObs.observe(el);
+      }
+    });
   }
 
 });

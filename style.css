@@ -161,10 +161,9 @@ body {
 .ambient-glow {
   position: absolute;
   border-radius: 50%;
-  filter: blur(140px);
   pointer-events: none;
-  opacity: 0.45;
-  animation: floatAura 20s infinite alternate ease-in-out;
+  opacity: 0.5;
+  animation: floatAura 24s infinite alternate ease-in-out;
 }
 
 .ambient-glow-1 {
@@ -1517,24 +1516,19 @@ body {
 
 .scrub-word {
   display: inline-block;
-  color: rgba(255, 255, 255, 0.22);
-  transform: translateY(3px);
+  color: rgba(255, 255, 255, 0.55);
   transition: color 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
               text-shadow 0.35s ease;
-  will-change: color, transform, text-shadow;
   margin-right: 0.28em;
 }
 
 .scrub-word.active {
   color: #ffffff;
-  transform: translateY(0);
   text-shadow: 0 0 18px rgba(129, 140, 248, 0.45);
 }
 
 .scrub-word.highlight {
   color: #818cf8;
-  transform: translateY(0);
   text-shadow: 0 0 24px rgba(129, 140, 248, 0.75);
 }
 
@@ -2021,7 +2015,6 @@ body {
   height: clamp(340px, 55vw, 750px);
   border-radius: 50%;
   background: radial-gradient(circle, rgba(99, 102, 241, 0.28) 0%, rgba(168, 85, 247, 0.15) 45%, transparent 70%);
-  filter: blur(80px);
   pointer-events: none;
   z-index: 1;
   transition: transform 0.6s ease-out, background 0.8s ease;
@@ -2475,10 +2468,35 @@ a, button, input, select, textarea,
    TABLET & MOBILE BREAKPOINT (< 768px)
    ========================================================================== */
 @media (max-width: 768px) {
+  /* GPU & Scroll Performance on Mobile */
+  .hungry-grain {
+    display: none !important;
+  }
+
+  .ambient-glow {
+    animation: none !important;
+    opacity: 0.35;
+  }
+
+  .glass-card,
+  .glass-bento-card,
+  .video-studio-stage {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: rgba(14, 16, 26, 0.92) !important;
+  }
+
+  .glass-nav,
+  .scrolly-chapter-card,
+  .ht-dock-widget {
+    backdrop-filter: blur(10px) saturate(140%) !important;
+    -webkit-backdrop-filter: blur(10px) saturate(140%) !important;
+  }
+
   /* Ergonomic Section Spacing on Handhelds */
   section:not(#scrolly-journey) {
-    padding-top: 4.5rem !important;
-    padding-bottom: 4.5rem !important;
+    padding-top: 3.75rem !important;
+    padding-bottom: 3.75rem !important;
     max-width: 100vw;
     overflow-x: clip;
   }
@@ -2491,7 +2509,21 @@ a, button, input, select, textarea,
 
   /* Bento Feature Grid on Handhelds */
   .glass-bento-card {
-    padding: 1.35rem !important;
+    padding: 1.25rem !important;
+  }
+}
+
+/* Mobile Dock Visibility: Only show 3D Angle Dock when #phone-showcase is in view */
+@media (max-width: 1023px) {
+  .ht-dock-widget {
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transform: translateX(-50%) translateY(20px) !important;
+  }
+  .ht-dock-widget.dock-visible-mobile {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    transform: translateX(-50%) translateY(0) !important;
   }
 }
 
@@ -2818,7 +2850,7 @@ a, button, input, select, textarea,
 
 /* Mac & High-DPI Trackpad / Inertia Smoothness */
 @media (hover: hover) and (pointer: fine) {
-  * {
+  html {
     scroll-behavior: smooth;
   }
 }
@@ -2833,6 +2865,74 @@ a, button, input, select, textarea,
     transform-style: preserve-3d;
     -webkit-backface-visibility: hidden;
     backface-visibility: hidden;
+  }
+}
+
+/* ==========================================================================
+   GPU-COMPOSITED HERO ENTRANCE & SCROLL-REVEAL ANIMATIONS
+   ========================================================================== */
+@keyframes heroSpringUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+#hero .hero-pill-badge {
+  animation: heroSpringUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+#hero .hero-title {
+  animation: heroSpringUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both;
+}
+#hero > div > p {
+  animation: heroSpringUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.16s both;
+}
+
+/* Scroll-triggered reveal (progressive: only hidden when .ht-reveal-init is attached) */
+.ht-reveal-init {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0) scale(0.985);
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ht-reveal-init.ht-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Tactile Spring Hover Micro-Interactions */
+.tour-card,
+.sim-model-btn,
+.faq-item {
+  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.28s ease,
+              box-shadow 0.32s ease,
+              background-color 0.28s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tour-card:hover,
+  .sim-model-btn:hover {
+    transform: translate3d(0, -2px, 0);
+  }
+}
+
+/* Respect User Motion Preferences */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .ht-reveal-init {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }
 

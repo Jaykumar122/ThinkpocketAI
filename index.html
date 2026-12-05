@@ -28,9 +28,12 @@
   <link rel="apple-touch-icon" sizes="180x180" href="assets/images/apple-touch-icon.png">
   <link rel="shortcut icon" href="favicon.ico">
 
-  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <!-- Resource Hints & Preloads for GitHub Pages Speed -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>
+  <link rel="preload" as="style" href="style.css?v=20261205_01">
+  <link rel="preload" as="image" href="assets/screenshots/qa_home_screen.webp" fetchpriority="high">
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
   <!-- Tailwind CSS CDN for utility classes -->
@@ -57,7 +60,7 @@
   </script>
 
   <!-- Main Stylesheet (Apple Aesthetics & Custom Animations) -->
-  <link rel="stylesheet" href="style.css?v=20261020_03">
+  <link rel="stylesheet" href="style.css?v=20261205_01">
 </head>
 <body class="bg-black text-white antialiased selection:bg-indigo-500 selection:text-white">
 
@@ -87,7 +90,7 @@
         <!-- Logo & Brand -->
         <a href="#hero" class="flex items-center gap-3 group focus:outline-none" aria-label="Thinkpocket AI Home">
           <div class="relative w-9 h-9 rounded-xl overflow-hidden shadow-lg shadow-indigo-500/20 group-hover:scale-105 transition-transform duration-300">
-            <img src="assets/images/app_logo.png" alt="Thinkpocket AI Logo" class="w-full h-full object-cover">
+            <img src="assets/images/app_logo.png" alt="Thinkpocket AI Logo" class="w-full h-full object-cover" loading="lazy" decoding="async">
             <div class="absolute inset-0 ring-1 ring-white/20 rounded-xl"></div>
           </div>
           <div class="flex flex-col">
@@ -133,7 +136,7 @@
             <svg class="w-4 h-4 fill-none stroke-current" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
           </button>
           
-          <a href="#download" class="inline-flex items-center gap-1.5 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full text-xs font-semibold bg-gradient-to-r from-indigo-500 to-purple-600 text-white hover:from-indigo-400 hover:to-purple-500 shadow-md shadow-indigo-500/25 hover:shadow-indigo-500/40 transition-all duration-300">
+          <a href="#download" class="inline-flex items-center gap-1.5 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full text-xs font-semibold whitespace-nowrap bg-gradient-to-r from-indigo-500 to-purple-600 text-white hover:from-indigo-400 hover:to-purple-500 shadow-md shadow-indigo-500/25 hover:shadow-indigo-500/40 transition-all duration-300">
             <span class="w-1.5 h-1.5 rounded-full bg-white animate-ping"></span>
             <span>Coming Soon</span>
           </a>
@@ -325,10 +328,10 @@
 
                 <!-- Phone Display Images (Pre-rendered 4 Layers for Seamless Zero-Black Crossfade) -->
                 <div class="phone-screen-display relative w-full h-full">
-                  <img id="scrolly-img-0" src="assets/screenshots/qa_home_screen.png" alt="Thinkpocket AI Act 01" class="scrolly-screen-layer active">
-                  <img id="scrolly-img-1" src="assets/screenshots/qa_dashboard.png" alt="Thinkpocket AI Act 02" class="scrolly-screen-layer">
-                  <img id="scrolly-img-2" src="assets/screenshots/qa_models_screen.png" alt="Thinkpocket AI Act 03" class="scrolly-screen-layer">
-                  <img id="scrolly-img-3" src="assets/screenshots/qa_create_studio.png" alt="Thinkpocket AI Act 04" class="scrolly-screen-layer">
+                  <img id="scrolly-img-0" src="assets/screenshots/qa_home_screen.webp" alt="Thinkpocket AI Act 01" class="scrolly-screen-layer active" decoding="async">
+                  <img id="scrolly-img-1" src="assets/screenshots/qa_dashboard.webp" alt="Thinkpocket AI Act 02" class="scrolly-screen-layer" loading="lazy" decoding="async">
+                  <img id="scrolly-img-2" src="assets/screenshots/qa_models_screen.webp" alt="Thinkpocket AI Act 03" class="scrolly-screen-layer" loading="lazy" decoding="async">
+                  <img id="scrolly-img-3" src="assets/screenshots/qa_create_studio.webp" alt="Thinkpocket AI Act 04" class="scrolly-screen-layer" loading="lazy" decoding="async">
                 </div>
 
                 <!-- Screen Glare Reflection -->
@@ -448,7 +451,7 @@
     <!-- =====================================================================
          JITTER-STYLE INTERACTIVE VIDEO MOTION STUDIO (Walkthrough Stage)
          ===================================================================== -->
-    <section id="video-walkthrough" class="py-20 relative px-4 sm:px-6 lg:px-8 border-t border-white/10">
+    <section id="video-walkthrough" class="py-20 relative px-3 sm:px-6 lg:px-8 border-t border-white/10">
       <div class="w-full max-w-5xl mx-auto relative perspective-container" id="phone-showcase">
         
         <!-- Hungry Tiger Editorial Header Accent -->
@@ -669,7 +672,7 @@
 
                   <!-- Active Screen Image Showcase -->
                   <div class="phone-screen-display">
-                    <img id="active-phone-img" src="assets/screenshots/qa_home_screen.png" alt="Thinkpocket AI App Interface" class="w-full h-full object-contain rounded-[30px] transition-opacity duration-300">
+                    <img id="active-phone-img" src="assets/screenshots/qa_home_screen.webp" alt="Thinkpocket AI App Interface" class="w-full h-full object-contain rounded-[30px] transition-opacity duration-300" loading="lazy" decoding="async">
                   </div>
 
                   <!-- Glass Glare Reflection Overlay -->
@@ -1339,7 +1342,7 @@
                   <!-- Target 2: Diffusion Latent Canvas (Hidden initially) -->
                   <div id="pg-target-diffusion" class="playground-target-item hidden p-5 rounded-2xl bg-neutral-900 border border-pink-500/40 shadow-2xl">
                     <div class="relative w-full h-44 rounded-xl overflow-hidden mb-3 bg-black">
-                      <img src="assets/screenshots/qa_create_studio_active.png" class="w-full h-full object-cover rounded-xl" alt="Diffusion Preview">
+                      <img src="assets/screenshots/qa_create_studio_active.webp" class="w-full h-full object-cover rounded-xl" alt="Diffusion Preview" loading="lazy" decoding="async">
                       <div class="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-pink-500/30 border border-pink-500/50 text-[10px] font-bold text-pink-300">
                         Step 20/20 (1.2s)
                       </div>
@@ -1826,7 +1829,7 @@
           <div class="lg:col-span-7 flex justify-center order-first lg:order-last">
             <div class="relative max-w-xs sm:max-w-md w-full">
               <div class="tour-phone-frame relative p-3 rounded-[40px] bg-neutral-900 border-2 border-white/20 shadow-2xl overflow-hidden">
-                <img id="tour-main-img" src="assets/screenshots/qa_home_screen.png" alt="Thinkpocket AI Screen Tour" class="w-full rounded-[32px] object-cover transition-opacity duration-300">
+                <img id="tour-main-img" src="assets/screenshots/qa_home_screen.webp" alt="Thinkpocket AI Screen Tour" class="w-full rounded-[32px] object-cover transition-opacity duration-300" loading="lazy" decoding="async">
                 <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none rounded-[32px]"></div>
               </div>
             </div>
@@ -1835,7 +1838,7 @@
           <!-- Left Tab Switcher List (Rendered below frame on mobile) -->
           <div class="lg:col-span-5 space-y-3 sm:space-y-4 order-last lg:order-first">
             
-            <div class="tour-card active p-4 sm:p-6 rounded-2xl glass-card border border-white/15 cursor-pointer transition-all duration-300" data-tour-img="assets/screenshots/qa_home_screen.png">
+            <div class="tour-card active p-4 sm:p-6 rounded-2xl glass-card border border-white/15 cursor-pointer transition-all duration-300" data-tour-img="assets/screenshots/qa_home_screen.webp">
               <div class="flex items-center gap-3 mb-2">
                 <span class="w-8 h-8 rounded-xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center font-bold text-xs">01</span>
                 <h3 class="text-base sm:text-lg font-bold text-white">Serene Chat & X Design Language</h3>
@@ -1845,7 +1848,7 @@
               </p>
             </div>
 
-            <div class="tour-card p-4 sm:p-6 rounded-2xl glass-card border border-white/5 cursor-pointer transition-all duration-300" data-tour-img="assets/screenshots/qa_qwen_search.png">
+            <div class="tour-card p-4 sm:p-6 rounded-2xl glass-card border border-white/5 cursor-pointer transition-all duration-300" data-tour-img="assets/screenshots/qa_qwen_search.webp">
               <div class="flex items-center gap-3 mb-2">
                 <span class="w-8 h-8 rounded-xl bg-purple-500/20 text-purple-400 flex items-center justify-center font-bold text-xs">02</span>
                 <h3 class="text-base sm:text-lg font-bold text-white">Hugging Face GGUF Search</h3>
@@ -1855,7 +1858,7 @@
               </p>
             </div>
 
-            <div class="tour-card p-4 sm:p-6 rounded-2xl glass-card border border-white/5 cursor-pointer transition-all duration-300" data-tour-img="assets/screenshots/qa_create_studio_active.png">
+            <div class="tour-card p-4 sm:p-6 rounded-2xl glass-card border border-white/5 cursor-pointer transition-all duration-300" data-tour-img="assets/screenshots/qa_create_studio_active.webp">
               <div class="flex items-center gap-3 mb-2">
                 <span class="w-8 h-8 rounded-xl bg-pink-500/20 text-pink-400 flex items-center justify-center font-bold text-xs">03</span>
                 <h3 class="text-base sm:text-lg font-bold text-white">3-Engine Multimodal Studio</h3>
@@ -1865,7 +1868,7 @@
               </p>
             </div>
 
-            <div class="tour-card p-4 sm:p-6 rounded-2xl glass-card border border-white/5 cursor-pointer transition-all duration-300" data-tour-img="assets/screenshots/qa_final_create_sheet.png">
+            <div class="tour-card p-4 sm:p-6 rounded-2xl glass-card border border-white/5 cursor-pointer transition-all duration-300" data-tour-img="assets/screenshots/qa_final_create_sheet.webp">
               <div class="flex items-center gap-3 mb-2">
                 <span class="w-8 h-8 rounded-xl bg-rose-500/20 text-rose-400 flex items-center justify-center font-bold text-xs">04</span>
                 <h3 class="text-base sm:text-lg font-bold text-white">Creation Bottom Sheet</h3>
@@ -1875,7 +1878,7 @@
               </p>
             </div>
 
-            <div class="tour-card p-4 sm:p-6 rounded-2xl glass-card border border-white/5 cursor-pointer transition-all duration-300" data-tour-img="assets/screenshots/qa_dashboard.png">
+            <div class="tour-card p-4 sm:p-6 rounded-2xl glass-card border border-white/5 cursor-pointer transition-all duration-300" data-tour-img="assets/screenshots/qa_dashboard.webp">
               <div class="flex items-center gap-3 mb-2">
                 <span class="w-8 h-8 rounded-xl bg-cyan-500/20 text-cyan-400 flex items-center justify-center font-bold text-xs">05</span>
                 <h3 class="text-base sm:text-lg font-bold text-white">Unlimited Local AI & Telemetry</h3>
@@ -1885,7 +1888,7 @@
               </p>
             </div>
 
-            <div class="tour-card p-4 sm:p-6 rounded-2xl glass-card border border-white/5 cursor-pointer transition-all duration-300" data-tour-img="assets/screenshots/qa_vault_screen.png">
+            <div class="tour-card p-4 sm:p-6 rounded-2xl glass-card border border-white/5 cursor-pointer transition-all duration-300" data-tour-img="assets/screenshots/qa_vault_screen.webp">
               <div class="flex items-center gap-3 mb-2">
                 <span class="w-8 h-8 rounded-xl bg-yellow-500/20 text-yellow-400 flex items-center justify-center font-bold text-xs">06</span>
                 <h3 class="text-base sm:text-lg font-bold text-white">Pocket Vault & 384-D Vector RAG</h3>
@@ -1906,7 +1909,7 @@
     <!-- =====================================================================
          PRIVACY COMPARISON TABLE (Apple-Style "Why On-Device")
          ===================================================================== -->
-    <section id="comparison" class="py-24 sm:py-32 relative border-t border-white/10 px-4 sm:px-6 lg:px-8 bg-black/50">
+    <section id="comparison" class="py-24 sm:py-32 relative border-t border-white/10 px-3 sm:px-6 lg:px-8 bg-black/50">
       <div class="max-w-5xl mx-auto">
         
         <div class="text-center max-w-3xl mx-auto mb-16">
@@ -1926,63 +1929,67 @@
         <!-- Comparison Table -->
         <div class="glass-card rounded-3xl border border-white/10 overflow-hidden backdrop-blur-xl">
           <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse text-sm">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
               <thead>
                 <tr class="border-b border-white/10 bg-white/5">
-                  <th class="py-4 px-6 text-neutral-400 font-semibold text-xs uppercase tracking-wider">Feature</th>
-                  <th class="py-4 px-6 text-indigo-400 font-bold text-sm tracking-wide bg-indigo-500/10 border-x border-indigo-500/20">
-                    <span class="flex items-center gap-2">
-                      <img src="assets/images/app_logo_symbol.png" alt="" class="w-5 h-5 rounded-md">
-                      Thinkpocket AI
+                  <th class="py-3 px-3 sm:py-4 sm:px-6 text-neutral-400 font-semibold text-[10px] sm:text-xs uppercase tracking-wider">Feature</th>
+                  <th class="py-3 px-3 sm:py-4 sm:px-6 text-indigo-400 font-bold text-xs sm:text-sm tracking-wide bg-indigo-500/10 border-x border-indigo-500/20">
+                    <span class="flex items-center gap-1.5 sm:gap-2">
+                      <img src="assets/images/app_logo_symbol.png" alt="" class="w-4 h-4 sm:w-5 sm:h-5 rounded-md flex-shrink-0" loading="lazy" decoding="async">
+                      <span>Thinkpocket AI</span>
                     </span>
                   </th>
-                  <th class="py-4 px-6 text-neutral-400 font-semibold text-xs uppercase tracking-wider">Cloud AI Apps (ChatGPT / Claude)</th>
+                  <th class="py-3 px-3 sm:py-4 sm:px-6 text-neutral-400 font-semibold text-[10px] sm:text-xs uppercase tracking-wider">Cloud AI Apps (ChatGPT / Claude)</th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-white/5">
                 <tr>
-                  <td class="py-4 px-6 font-medium text-white">Data Privacy</td>
-                  <td class="py-4 px-6 bg-indigo-500/5 border-x border-indigo-500/10 font-bold text-emerald-400 flex items-center gap-2">
-                    <svg class="w-4 h-4 text-emerald-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
-                    100% On-Device (0 KB sent)
+                  <td class="py-3 px-3 sm:py-4 sm:px-6 font-medium text-white">Data Privacy</td>
+                  <td class="py-3 px-3 sm:py-4 sm:px-6 bg-indigo-500/5 border-x border-indigo-500/10 font-bold text-emerald-400">
+                    <div class="flex items-center gap-1.5 sm:gap-2">
+                      <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+                      <span>100% On-Device (0 KB sent)</span>
+                    </div>
                   </td>
-                  <td class="py-4 px-6 text-neutral-400">Sent to third-party data centers</td>
+                  <td class="py-3 px-3 sm:py-4 sm:px-6 text-neutral-400">Sent to third-party data centers</td>
                 </tr>
                 <tr>
-                  <td class="py-4 px-6 font-medium text-white">Subscription Cost</td>
-                  <td class="py-4 px-6 bg-indigo-500/5 border-x border-indigo-500/10 font-bold text-emerald-400">
+                  <td class="py-3 px-3 sm:py-4 sm:px-6 font-medium text-white">Subscription Cost</td>
+                  <td class="py-3 px-3 sm:py-4 sm:px-6 bg-indigo-500/5 border-x border-indigo-500/10 font-bold text-emerald-400">
                     $0 Forever (Free & Open Source)
                   </td>
-                  <td class="py-4 px-6 text-neutral-400">$20 – $200 / month recurring</td>
+                  <td class="py-3 px-3 sm:py-4 sm:px-6 text-neutral-400">$20 – $200 / month recurring</td>
                 </tr>
                 <tr>
-                  <td class="py-4 px-6 font-medium text-white">Internet Connection</td>
-                  <td class="py-4 px-6 bg-indigo-500/5 border-x border-indigo-500/10 font-bold text-emerald-400 flex items-center gap-2">
-                    <svg class="w-4 h-4 text-emerald-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
-                    Never Required (Air-Gapped)
+                  <td class="py-3 px-3 sm:py-4 sm:px-6 font-medium text-white">Internet Connection</td>
+                  <td class="py-3 px-3 sm:py-4 sm:px-6 bg-indigo-500/5 border-x border-indigo-500/10 font-bold text-emerald-400">
+                    <div class="flex items-center gap-1.5 sm:gap-2">
+                      <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+                      <span>Never Required (Air-Gapped)</span>
+                    </div>
                   </td>
-                  <td class="py-4 px-6 text-neutral-400">Fails completely without internet</td>
+                  <td class="py-3 px-3 sm:py-4 sm:px-6 text-neutral-400">Fails completely without internet</td>
                 </tr>
                 <tr>
-                  <td class="py-4 px-6 font-medium text-white">Model Selection</td>
-                  <td class="py-4 px-6 bg-indigo-500/5 border-x border-indigo-500/10 font-bold text-white">
+                  <td class="py-3 px-3 sm:py-4 sm:px-6 font-medium text-white">Model Selection</td>
+                  <td class="py-3 px-3 sm:py-4 sm:px-6 bg-indigo-500/5 border-x border-indigo-500/10 font-bold text-white">
                     Any GGUF model on Hugging Face
                   </td>
-                  <td class="py-4 px-6 text-neutral-400">Vendor locked to single model family</td>
+                  <td class="py-3 px-3 sm:py-4 sm:px-6 text-neutral-400">Vendor locked to single model family</td>
                 </tr>
                 <tr>
-                  <td class="py-4 px-6 font-medium text-white">Data Retention & Training</td>
-                  <td class="py-4 px-6 bg-indigo-500/5 border-x border-indigo-500/10 font-bold text-emerald-400">
+                  <td class="py-3 px-3 sm:py-4 sm:px-6 font-medium text-white">Data Retention & Training</td>
+                  <td class="py-3 px-3 sm:py-4 sm:px-6 bg-indigo-500/5 border-x border-indigo-500/10 font-bold text-emerald-400">
                     Never trained on, never logged
                   </td>
-                  <td class="py-4 px-6 text-neutral-400">Stored on servers for model retraining</td>
+                  <td class="py-3 px-3 sm:py-4 sm:px-6 text-neutral-400">Stored on servers for model retraining</td>
                 </tr>
                 <tr>
-                  <td class="py-4 px-6 font-medium text-white">Censorship & Outages</td>
-                  <td class="py-4 px-6 bg-indigo-500/5 border-x border-indigo-500/10 font-bold text-white">
+                  <td class="py-3 px-3 sm:py-4 sm:px-6 font-medium text-white">Censorship & Outages</td>
+                  <td class="py-3 px-3 sm:py-4 sm:px-6 bg-indigo-500/5 border-x border-indigo-500/10 font-bold text-white">
                     Zero downtime, zero external filtering
                   </td>
-                  <td class="py-4 px-6 text-neutral-400">Subject to server downtime and rate limits</td>
+                  <td class="py-3 px-3 sm:py-4 sm:px-6 text-neutral-400">Subject to server downtime and rate limits</td>
                 </tr>
               </tbody>
             </table>
@@ -2145,13 +2152,13 @@
     <section id="download" class="py-28 sm:py-36 relative border-t border-white/10 px-4 sm:px-6 lg:px-8 text-center overflow-hidden">
       
       <!-- Big Ambient Core Glow -->
-      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gradient-to-tr from-indigo-600/30 via-purple-600/30 to-pink-600/20 blur-[130px] rounded-full pointer-events-none"></div>
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full pointer-events-none" style="background: radial-gradient(circle, rgba(99, 102, 241, 0.25) 0%, rgba(168, 85, 247, 0.14) 45%, transparent 70%);"></div>
 
       <div class="max-w-4xl mx-auto relative z-10">
         
         <!-- App Logo Squircle with Aura -->
         <div class="relative w-24 h-24 mx-auto mb-8 rounded-3xl overflow-hidden shadow-2xl shadow-indigo-500/40 ring-2 ring-white/20 animate-float">
-          <img src="assets/images/app_logo.png" alt="Thinkpocket AI Logo" class="w-full h-full object-cover">
+          <img src="assets/images/app_logo.png" alt="Thinkpocket AI Logo" class="w-full h-full object-cover" loading="lazy" decoding="async">
         </div>
 
         <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 backdrop-blur-md text-xs font-medium text-indigo-300 mb-6">
@@ -2267,7 +2274,7 @@
     <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
       
       <div class="flex items-center gap-3">
-        <img src="assets/images/app_logo.png" alt="Thinkpocket AI" class="w-6 h-6 rounded-md">
+        <img src="assets/images/app_logo.png" alt="Thinkpocket AI" class="w-6 h-6 rounded-md" loading="lazy" decoding="async">
         <span>&copy; 2026 Thinkpocket AI. All rights reserved. Zero telemetry recorded.</span>
       </div>
 
@@ -2311,6 +2318,6 @@
   </aside>
 
   <!-- Scripts -->
-  <script src="app.js?v=20261020_03"></script>
+  <script src="app.js?v=20261205_01" defer></script>
 </body>
 </html>

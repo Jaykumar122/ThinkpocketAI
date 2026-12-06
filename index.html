@@ -864,58 +864,47 @@
                   1. Select On-Device Model
                 </label>
                 <div class="grid grid-cols-2 gap-2" id="sim-model-selector">
-                  <button class="sim-model-btn active p-3 rounded-xl border border-white/15 bg-white/10 text-left transition-all text-xs" data-model="deepseek_r1" data-tps="39.5" data-size="1.04 GB" data-ram="5.0 GB">
+                  <button class="sim-model-btn active p-3 rounded-xl border border-white/15 bg-white/10 text-left transition-all text-xs" data-model="minicpm_v47" data-tps="18.7" data-size="641 MB" data-ram="5.0 GB">
+                    <div class="font-bold text-white flex items-center justify-between">
+                      <span>MiniCPM-V 4.7 1B</span>
+                      <span class="text-[9px] px-1.5 py-0.5 rounded bg-indigo-500/30 text-indigo-300 font-mono">Vision</span>
+                    </div>
+                    <div class="text-[11px] text-neutral-400">OpenBMB • 18.7 t/s • Qwen3.5</div>
+                  </button>
+                  <button class="sim-model-btn p-3 rounded-xl border border-white/10 bg-white/5 text-left transition-all text-xs" data-model="qwen05" data-tps="26.7" data-size="398 MB" data-ram="2.5 GB">
+                    <div class="font-bold text-white">Qwen 2.5 0.5B</div>
+                    <div class="text-[11px] text-neutral-400">Alibaba • 26.7 t/s</div>
+                  </button>
+                  <button class="sim-model-btn p-3 rounded-xl border border-white/10 bg-white/5 text-left transition-all text-xs" data-model="smol360" data-tps="34.0" data-size="245 MB" data-ram="2.0 GB">
+                    <div class="font-bold text-white">SmolLM2 360M</div>
+                    <div class="text-[11px] text-neutral-400">HuggingFace • 34.0 t/s</div>
+                  </button>
+                  <button class="sim-model-btn p-3 rounded-xl border border-white/10 bg-white/5 text-left transition-all text-xs" data-model="llama32" data-tps="19.5" data-size="820 MB" data-ram="4.0 GB">
+                    <div class="font-bold text-white">Llama 3.2 1B</div>
+                    <div class="text-[11px] text-neutral-400">Meta • 19.5 t/s</div>
+                  </button>
+                  <button class="sim-model-btn p-3 rounded-xl border border-white/10 bg-white/5 text-left transition-all text-xs" data-model="lfm25_moe" data-tps="16.2" data-size="2.7 GB" data-ram="6.0 GB">
+                    <div class="font-bold text-white flex items-center justify-between">
+                      <span>LFM2.5 8B-A1B</span>
+                      <span class="text-[9px] px-1.5 py-0.5 rounded bg-purple-500/30 text-purple-300 font-mono">MoE</span>
+                    </div>
+                    <div class="text-[11px] text-neutral-400">Liquid AI • 16.2 t/s • 1B Active</div>
+                  </button>
+                  <button class="sim-model-btn p-3 rounded-xl border border-white/10 bg-white/5 text-left transition-all text-xs" data-model="qwen3_4b" data-tps="9.8" data-size="2.33 GB" data-ram="6.0 GB">
+                    <div class="font-bold text-white flex items-center justify-between">
+                      <span>Qwen3 4B</span>
+                      <span class="text-[9px] px-1.5 py-0.5 rounded bg-emerald-500/30 text-emerald-300 font-mono">4.0B</span>
+                    </div>
+                    <div class="text-[11px] text-neutral-400">Alibaba • 9.8 t/s • Reasoning</div>
+                  </button>
+                  <button class="sim-model-btn p-3 rounded-xl border border-white/10 bg-white/5 text-left transition-all text-xs" data-model="deepseek_r1" data-tps="15.4" data-size="1.04 GB" data-ram="5.0 GB">
                     <div class="font-bold text-white flex items-center justify-between">
                       <span>DeepSeek-R1 1.5B</span>
                       <span class="text-[9px] px-1.5 py-0.5 rounded bg-indigo-500/30 text-indigo-300 font-mono">CoT</span>
                     </div>
-                    <div class="text-[11px] text-neutral-400">DeepSeek • 39.5 t/s • Reasoning</div>
+                    <div class="text-[11px] text-neutral-400">DeepSeek • 15.4 t/s • Thinking</div>
                   </button>
-                  <button class="sim-model-btn p-3 rounded-xl border border-white/10 bg-white/5 text-left transition-all text-xs" data-model="llama32" data-tps="42.8" data-size="820 MB" data-ram="4.0 GB">
-                    <div class="font-bold text-white">Llama 3.2 1B</div>
-                    <div class="text-[11px] text-neutral-400">Meta • 42.8 t/s</div>
-                  </button>
-                  <button class="sim-model-btn p-3 rounded-xl border border-white/10 bg-white/5 text-left transition-all text-xs" data-model="llama32_3b" data-tps="28.4" data-size="1.88 GB" data-ram="6.0 GB">
-                    <div class="font-bold text-white flex items-center justify-between">
-                      <span>Llama 3.2 3B</span>
-                      <span class="text-[9px] px-1.5 py-0.5 rounded bg-purple-500/30 text-purple-300 font-mono">3.2B</span>
-                    </div>
-                    <div class="text-[11px] text-neutral-400">Meta • 28.4 t/s • High IQ</div>
-                  </button>
-                  <button class="sim-model-btn p-3 rounded-xl border border-white/10 bg-white/5 text-left transition-all text-xs" data-model="llama8b" data-tps="16.8" data-size="4.01 GB" data-ram="11.0 GB">
-                    <div class="font-bold text-white flex items-center justify-between">
-                      <span>Llama 3.1 8B</span>
-                      <span class="text-[9px] px-1.5 py-0.5 rounded bg-blue-500/30 text-blue-300 font-mono">8.0B</span>
-                    </div>
-                    <div class="text-[11px] text-neutral-400">Meta • 16.8 t/s • 8B Apex</div>
-                  </button>
-                  <button class="sim-model-btn p-3 rounded-xl border border-white/10 bg-white/5 text-left transition-all text-xs" data-model="qwen7b" data-tps="18.2" data-size="3.55 GB" data-ram="10.0 GB">
-                    <div class="font-bold text-white flex items-center justify-between">
-                      <span>Qwen 2.5 7B</span>
-                      <span class="text-[9px] px-1.5 py-0.5 rounded bg-emerald-500/30 text-emerald-300 font-mono">7.6B</span>
-                    </div>
-                    <div class="text-[11px] text-neutral-400">Alibaba • 18.2 t/s • 7B Flagship</div>
-                  </button>
-                  <button class="sim-model-btn p-3 rounded-xl border border-white/10 bg-white/5 text-left transition-all text-xs" data-model="yi_6b" data-tps="21.6" data-size="3.28 GB" data-ram="8.0 GB">
-                    <div class="font-bold text-white flex items-center justify-between">
-                      <span>Yi 6B Chat</span>
-                      <span class="text-[9px] px-1.5 py-0.5 rounded bg-pink-500/30 text-pink-300 font-mono">6.0B</span>
-                    </div>
-                    <div class="text-[11px] text-neutral-400">01-AI • 21.6 t/s • 6B High Tier</div>
-                  </button>
-                  <button class="sim-model-btn p-3 rounded-xl border border-white/10 bg-white/5 text-left transition-all text-xs" data-model="qwen05" data-tps="64.2" data-size="398 MB" data-ram="2.5 GB">
-                    <div class="font-bold text-white">Qwen 2.5 0.5B</div>
-                    <div class="text-[11px] text-neutral-400">Alibaba • 64.2 t/s</div>
-                  </button>
-                  <button class="sim-model-btn p-3 rounded-xl border border-white/10 bg-white/5 text-left transition-all text-xs" data-model="gemma2b" data-tps="31.4" data-size="1.6 GB" data-ram="4.0 GB">
-                    <div class="font-bold text-white">Gemma 2 2B</div>
-                    <div class="text-[11px] text-neutral-400">Google • 31.4 t/s</div>
-                  </button>
-                  <button class="sim-model-btn p-3 rounded-xl border border-white/10 bg-white/5 text-left transition-all text-xs" data-model="smol135" data-tps="88.5" data-size="95 MB" data-ram="1.0 GB">
-                    <div class="font-bold text-white">SmolLM2 135M</div>
-                    <div class="text-[11px] text-neutral-400">HuggingFace • 88.5 t/s</div>
-                  </button>
-                  <button class="sim-model-btn p-3 rounded-xl border border-white/10 bg-white/5 text-left transition-all text-xs" data-model="whisper" data-tps="120.0" data-size="75 MB" data-ram="1.0 GB">
+                  <button class="sim-model-btn p-3 rounded-xl border border-white/10 bg-white/5 text-left transition-all text-xs" data-model="whisper" data-tps="22.0" data-size="75 MB" data-ram="1.5 GB">
                     <div class="font-bold text-white flex items-center justify-between">
                       <span>Whisper Tiny</span>
                       <span class="text-[9px] px-1.5 py-0.5 rounded bg-yellow-500/30 text-yellow-300 font-mono">Audio</span>
@@ -1433,21 +1422,21 @@
         <!-- Models Grid -->
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="models-container">
           
-          <!-- Model 1: SmolLM2 135M -->
-          <div class="glass-card p-6 rounded-2xl border border-white/10 hover:border-indigo-500/40 transition-all flex flex-col justify-between" data-modality="text-to-text">
+          <!-- Model 1: MiniCPM-V 4.7 1B Vision -->
+          <div class="glass-card p-6 rounded-2xl border border-indigo-500/40 bg-indigo-950/20 hover:border-indigo-400/70 transition-all flex flex-col justify-between" data-modality="text-to-text">
             <div>
               <div class="flex items-center justify-between mb-3">
-                <span class="px-2.5 py-1 rounded-md bg-indigo-500/20 text-indigo-300 text-[11px] font-bold">135M Params</span>
-                <span class="text-xs font-mono text-neutral-400">Q4_K_M • ~95 MB</span>
+                <span class="px-2.5 py-1 rounded-md bg-indigo-500/30 text-indigo-300 text-[11px] font-bold">👁️ Vision + Chat</span>
+                <span class="text-xs font-mono text-neutral-400">Q4_K_M • ~641 MB</span>
               </div>
-              <h3 class="text-lg font-bold text-white mb-1">SmolLM2 135M Instruct</h3>
+              <h3 class="text-lg font-bold text-white mb-1">MiniCPM-V 4.7 1B Vision</h3>
               <p class="text-xs text-neutral-400 mb-4 leading-relaxed">
-                Ultra-compact language model. Instantaneous inference and negligible memory footprint, ideal for low-spec phones.
+                Qwen3.5 Gated DeltaNet hybrid vision-language model with 16×/4× visual downsampling and paired F16 projector support.
               </p>
             </div>
             <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs">
-              <span class="text-neutral-500">Rec. RAM: <strong class="text-white">1.0 GB</strong></span>
-              <span class="text-emerald-400 font-semibold">⚡ ~88 Tokens/s</span>
+              <span class="text-neutral-500">Rec. RAM: <strong class="text-white">5.0 GB</strong></span>
+              <span class="text-emerald-400 font-semibold">⚡ ~18.7 Tokens/s</span>
             </div>
           </div>
 
@@ -1460,12 +1449,12 @@
               </div>
               <h3 class="text-lg font-bold text-white mb-1">SmolLM2 360M Instruct</h3>
               <p class="text-xs text-neutral-400 mb-4 leading-relaxed">
-                Balanced small model for reasoning, concise answers, and exceptional battery conservation during extended chat.
+                Balanced compact model for fast replies, concise answers, and minimal RAM footprint on everyday Android phones.
               </p>
             </div>
             <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs">
               <span class="text-neutral-500">Rec. RAM: <strong class="text-white">2.0 GB</strong></span>
-              <span class="text-emerald-400 font-semibold">⚡ ~72 Tokens/s</span>
+              <span class="text-emerald-400 font-semibold">⚡ ~34 Tokens/s</span>
             </div>
           </div>
 
@@ -1483,7 +1472,7 @@
             </div>
             <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs">
               <span class="text-neutral-500">Rec. RAM: <strong class="text-white">2.5 GB</strong></span>
-              <span class="text-emerald-400 font-semibold">⚡ ~64 Tokens/s</span>
+              <span class="text-emerald-400 font-semibold">⚡ ~26.7 Tokens/s</span>
             </div>
           </div>
 
@@ -1494,32 +1483,32 @@
                 <span class="px-2.5 py-1 rounded-md bg-purple-500/20 text-purple-300 text-[11px] font-bold">1.2B Params</span>
                 <span class="text-xs font-mono text-neutral-400">Q4_K_M • ~820 MB</span>
               </div>
-              <h3 class="text-lg font-bold text-white mb-1">Meta Llama 3.2 1B</h3>
+              <h3 class="text-lg font-bold text-white mb-1">Llama 3.2 1B Instruct</h3>
               <p class="text-xs text-neutral-400 mb-4 leading-relaxed">
-                Meta's specialized mobile model with superior natural dialogue, structured output formatting, and prompt following.
+                Meta's specialized mobile model with natural dialogue, structured output formatting, and reliable prompt following.
               </p>
             </div>
             <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs">
               <span class="text-neutral-500">Rec. RAM: <strong class="text-white">4.0 GB</strong></span>
-              <span class="text-emerald-400 font-semibold">⚡ ~42 Tokens/s</span>
+              <span class="text-emerald-400 font-semibold">⚡ ~19.5 Tokens/s</span>
             </div>
           </div>
 
-          <!-- Model 5: Google Gemma 2 2B -->
-          <div class="glass-card p-6 rounded-2xl border border-white/10 hover:border-indigo-500/40 transition-all flex flex-col justify-between" data-modality="text-to-text">
+          <!-- Model 5: LFM3 1.7B -->
+          <div class="glass-card p-6 rounded-2xl border border-white/10 hover:border-cyan-500/40 transition-all flex flex-col justify-between" data-modality="text-to-text">
             <div>
               <div class="flex items-center justify-between mb-3">
-                <span class="px-2.5 py-1 rounded-md bg-cyan-500/20 text-cyan-300 text-[11px] font-bold">2.6B Params</span>
-                <span class="text-xs font-mono text-neutral-400">Q4_K_M • ~1.6 GB</span>
+                <span class="px-2.5 py-1 rounded-md bg-cyan-500/20 text-cyan-300 text-[11px] font-bold">1.7B Tri-Hybrid</span>
+                <span class="text-xs font-mono text-neutral-400">Q4_K_M • ~1.1 GB</span>
               </div>
-              <h3 class="text-lg font-bold text-white mb-1">Google Gemma 2 2B</h3>
+              <h3 class="text-lg font-bold text-white mb-1">LFM3 1.7B (Liquid AI)</h3>
               <p class="text-xs text-neutral-400 mb-4 leading-relaxed">
-                Google DeepMind's flagship conversational model for deep knowledge questions, essay writing, and analytical tasks.
+                Liquid AI's tri-hybrid short-conv + attention architecture with low KV cache footprint for long mobile conversations.
               </p>
             </div>
             <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs">
               <span class="text-neutral-500">Rec. RAM: <strong class="text-white">4.0 GB</strong></span>
-              <span class="text-emerald-400 font-semibold">⚡ ~31 Tokens/s</span>
+              <span class="text-cyan-400 font-semibold">⚡ ~17 Tokens/s</span>
             </div>
           </div>
 
@@ -1537,133 +1526,79 @@
             </div>
             <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs">
               <span class="text-neutral-500">Rec. RAM: <strong class="text-white">5.0 GB</strong></span>
-              <span class="text-indigo-400 font-semibold">🧠 Chain-of-Thought (~40 t/s)</span>
+              <span class="text-indigo-400 font-semibold">🧠 Chain-of-Thought (~15 t/s)</span>
             </div>
           </div>
 
-          <!-- Model 5c: Qwen 2.5 1.5B Instruct -->
+          <!-- Model 5c: Qwen 2.5 Coder 1.5B -->
           <div class="glass-card p-6 rounded-2xl border border-white/10 hover:border-indigo-500/40 transition-all flex flex-col justify-between" data-modality="text-to-text">
             <div>
               <div class="flex items-center justify-between mb-3">
-                <span class="px-2.5 py-1 rounded-md bg-indigo-500/20 text-indigo-300 text-[11px] font-bold">1.5B Params</span>
+                <span class="px-2.5 py-1 rounded-md bg-indigo-500/20 text-indigo-300 text-[11px] font-bold">1.5B Coding</span>
                 <span class="text-xs font-mono text-neutral-400">Q4_K_M • ~986 MB</span>
               </div>
-              <h3 class="text-lg font-bold text-white mb-1">Qwen 2.5 1.5B Instruct</h3>
+              <h3 class="text-lg font-bold text-white mb-1">Qwen 2.5 Coder 1.5B</h3>
               <p class="text-xs text-neutral-400 mb-4 leading-relaxed">
-                Alibaba's powerhouse small LLM with exceptional coding syntax, mathematics, and logical multi-turn dialogue on mobile NPUs.
+                Dedicated on-device coding assistant with strong Dart, Python, C++, and JavaScript syntax generation completely offline.
               </p>
             </div>
             <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs">
               <span class="text-neutral-500">Rec. RAM: <strong class="text-white">4.5 GB</strong></span>
-              <span class="text-emerald-400 font-semibold">⚡ ~45 Tokens/s</span>
+              <span class="text-emerald-400 font-semibold">⚡ ~15.5 Tokens/s</span>
             </div>
           </div>
 
-          <!-- Model 5d: Meta Llama 3.2 3B Instruct -->
+          <!-- Model 5d: Qwen3 4B -->
           <div class="glass-card p-6 rounded-2xl border border-purple-500/30 bg-purple-950/15 hover:border-purple-400/60 transition-all flex flex-col justify-between" data-modality="text-to-text">
             <div>
               <div class="flex items-center justify-between mb-3">
-                <span class="px-2.5 py-1 rounded-md bg-purple-500/30 text-purple-300 text-[11px] font-bold">3.2B Params</span>
-                <span class="text-xs font-mono text-neutral-400">Q4_K_M • ~1.88 GB</span>
+                <span class="px-2.5 py-1 rounded-md bg-purple-500/30 text-purple-300 text-[11px] font-bold">4.0B Flagship</span>
+                <span class="text-xs font-mono text-neutral-400">Q4_K_M • ~2.33 GB</span>
               </div>
-              <h3 class="text-lg font-bold text-white mb-1">Meta Llama 3.2 3B</h3>
+              <h3 class="text-lg font-bold text-white mb-1">Qwen3 4B (Q4_K_M)</h3>
               <p class="text-xs text-neutral-400 mb-4 leading-relaxed">
-                Meta's flagship mobile 3B parameter model offering state-of-the-art multilingual conversation, rich summarization, and task orchestration.
+                Alibaba's 4B flagship with native thinking mode, Q/K head norms, strong reasoning, and multilingual dialogue on 6GB–8GB+ phones.
               </p>
             </div>
             <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs">
               <span class="text-neutral-500">Rec. RAM: <strong class="text-white">6.0 GB</strong></span>
-              <span class="text-purple-300 font-semibold">⚡ ~28 Tokens/s</span>
+              <span class="text-purple-300 font-semibold">⚡ ~9.8 Tokens/s</span>
             </div>
           </div>
 
-          <!-- Model 5e: Microsoft Phi-3.5 Mini 3.8B -->
+          <!-- Model 5e: Nemotron 3.5 Bolt E4B -->
           <div class="glass-card p-6 rounded-2xl border border-white/10 hover:border-indigo-500/40 transition-all flex flex-col justify-between" data-modality="text-to-text">
             <div>
               <div class="flex items-center justify-between mb-3">
-                <span class="px-2.5 py-1 rounded-md bg-indigo-500/20 text-indigo-300 text-[11px] font-bold">3.8B Params</span>
-                <span class="text-xs font-mono text-neutral-400">Q4_K_M • ~2.23 GB</span>
+                <span class="px-2.5 py-1 rounded-md bg-indigo-500/20 text-indigo-300 text-[11px] font-bold">E4B Params</span>
+                <span class="text-xs font-mono text-neutral-400">Q4_K_M • ~2.5 GB</span>
               </div>
-              <h3 class="text-lg font-bold text-white mb-1">Phi-3.5 Mini 3.8B</h3>
+              <h3 class="text-lg font-bold text-white mb-1">Nemotron 3.5 Bolt E4B</h3>
               <p class="text-xs text-neutral-400 mb-4 leading-relaxed">
-                Microsoft's high-tier reasoning powerhouse with 128k context support, superb mathematical deduction, and deep logic synthesis.
+                NVIDIA's mobile-tuned Nemotron model optimized for crisp instruction following and structured responses on 6GB–8GB phones.
               </p>
             </div>
             <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs">
-              <span class="text-neutral-500">Rec. RAM: <strong class="text-white">8.0 GB</strong></span>
-              <span class="text-emerald-400 font-semibold">⚡ ~24 Tokens/s</span>
+              <span class="text-neutral-500">Rec. RAM: <strong class="text-white">6.0 GB</strong></span>
+              <span class="text-emerald-400 font-semibold">⚡ ~10 Tokens/s</span>
             </div>
           </div>
 
-          <!-- Model 5f: 01-AI Yi 6B Chat (6.0B Flagship) -->
+          <!-- Model 5f: LFM2.5 8B-A1B MoE (IQ2_XXS / Q4_0) -->
           <div class="glass-card p-6 rounded-2xl border border-pink-500/40 bg-pink-950/20 hover:border-pink-400/70 transition-all flex flex-col justify-between" data-modality="text-to-text">
             <div>
               <div class="flex items-center justify-between mb-3">
-                <span class="px-2.5 py-1 rounded-md bg-gradient-to-r from-pink-500/30 to-purple-500/30 text-pink-300 text-[11px] font-bold border border-pink-500/30">👑 6.0B Flagship</span>
-                <span class="text-xs font-mono text-neutral-400">Q4_K_M • ~3.28 GB</span>
+                <span class="px-2.5 py-1 rounded-md bg-gradient-to-r from-pink-500/30 to-purple-500/30 text-pink-300 text-[11px] font-bold border border-pink-500/30">👑 8B MoE (1B Active)</span>
+                <span class="text-xs font-mono text-neutral-400">IQ2_XXS • ~2.7 GB</span>
               </div>
-              <h3 class="text-lg font-bold text-white mb-1">01-AI Yi 6B Chat</h3>
+              <h3 class="text-lg font-bold text-white mb-1">LFM2.5 8B-A1B MoE</h3>
               <p class="text-xs text-neutral-400 mb-4 leading-relaxed">
-                Desktop-grade 6B parameter bilingual model delivering deep scientific reasoning, encyclopedic domain knowledge, and comprehensive coding on flagship mobile hardware.
+                Sparse Mixture-of-Experts model with 8B total knowledge and 1B active parameters per token—streamed from storage by Thinkpocket Engine.
               </p>
             </div>
             <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs">
-              <span class="text-neutral-500">Rec. RAM: <strong class="text-white">8.0 GB–12.0 GB</strong></span>
-              <span class="text-pink-400 font-semibold">🚀 6B Heavyweight (~21 t/s)</span>
-            </div>
-          </div>
-
-          <!-- Model 5f-plus: Meta Llama 3.1 8B Instruct (8.03B Flagship Apex) -->
-          <div class="glass-card p-6 rounded-2xl border border-blue-500/40 bg-blue-950/20 hover:border-blue-400/70 transition-all flex flex-col justify-between" data-modality="text-to-text">
-            <div>
-              <div class="flex items-center justify-between mb-3">
-                <span class="px-2.5 py-1 rounded-md bg-gradient-to-r from-blue-500/30 to-indigo-500/30 text-blue-300 text-[11px] font-bold border border-blue-500/30">👑 8.0B Flagship Apex</span>
-                <span class="text-xs font-mono text-neutral-400">Q3_K_M • ~4.01 GB</span>
-              </div>
-              <h3 class="text-lg font-bold text-white mb-1">Meta Llama 3.1 8B Instruct</h3>
-              <p class="text-xs text-neutral-400 mb-4 leading-relaxed">
-                Meta's industry-standard 8B foundation model executing natively in smartphone silicon. Features massive 128k context support, state-of-the-art multilingual knowledge, and desktop-grade reasoning with zero cloud traffic.
-              </p>
-            </div>
-            <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs">
-              <span class="text-neutral-500">Rec. RAM: <strong class="text-white">10.0 GB–12.0 GB</strong></span>
-              <span class="text-blue-400 font-semibold">🚀 8B Apex (~16 t/s)</span>
-            </div>
-          </div>
-
-          <!-- Model 5g: Qwen 2.5 7B Instruct (7.6B Flagship Max) -->
-          <div class="glass-card p-6 rounded-2xl border border-emerald-500/40 bg-emerald-950/20 hover:border-emerald-400/70 transition-all flex flex-col justify-between" data-modality="text-to-text">
-            <div>
-              <div class="flex items-center justify-between mb-3">
-                <span class="px-2.5 py-1 rounded-md bg-gradient-to-r from-emerald-500/30 to-teal-500/30 text-emerald-300 text-[11px] font-bold border border-emerald-500/30">👑 7.6B Flagship Max</span>
-                <span class="text-xs font-mono text-neutral-400">Q3_K_M • ~3.55 GB</span>
-              </div>
-              <h3 class="text-lg font-bold text-white mb-1">Qwen 2.5 7B Instruct</h3>
-              <p class="text-xs text-neutral-400 mb-4 leading-relaxed">
-                State-of-the-art 7.6B parameter foundation model running directly in smartphone silicon. Superlative code generation, deep multi-step reasoning, and complex math with zero cloud roundtrips.
-              </p>
-            </div>
-            <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs">
-              <span class="text-neutral-500">Rec. RAM: <strong class="text-white">10.0 GB–12.0 GB</strong></span>
-              <span class="text-emerald-400 font-semibold">🚀 7B Flagship (~18 t/s)</span>
-            </div>
-          </div>
-
-          <!-- Model 5h: DeepSeek-R1 Distill 7B (Q4_K_M) -->
-          <div class="glass-card p-6 rounded-2xl border border-indigo-500/40 bg-indigo-950/25 hover:border-indigo-400/70 transition-all flex flex-col justify-between" data-modality="text-to-text">
-            <div>
-              <div class="flex items-center justify-between mb-3">
-                <span class="px-2.5 py-1 rounded-md bg-gradient-to-r from-indigo-500/30 to-purple-500/30 text-indigo-300 text-[11px] font-bold border border-indigo-500/30">🧠 7.6B Full CoT</span>
-                <span class="text-xs font-mono text-neutral-400">Q4_K_M • ~4.36 GB</span>
-              </div>
-              <h3 class="text-lg font-bold text-white mb-1">DeepSeek-R1 Distill 7B</h3>
-              <p class="text-xs text-neutral-400 mb-4 leading-relaxed">
-                Full-precision 7B reasoning foundation model with exhaustive Chain-of-Thought thinking. Unlocks graduate-level STEM deduction directly on high-RAM mobile silicon.
-              </p>
-            </div>
-            <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs">
-              <span class="text-neutral-500">Rec. RAM: <strong class="text-white">11.0 GB–12.0 GB</strong></span>
-              <span class="text-indigo-400 font-semibold">🔬 Max Precision (~16 t/s)</span>
+              <span class="text-neutral-500">Rec. RAM: <strong class="text-white">6.0 GB–8.0 GB</strong></span>
+              <span class="text-pink-400 font-semibold">🚀 8B MoE (~16 t/s)</span>
             </div>
           </div>
 

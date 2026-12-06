@@ -1712,6 +1712,82 @@
 
         </div>
 
+        <!-- On-Device Model Benchmarks Diagram -->
+        <div class="mt-14 glass-card p-6 sm:p-8 rounded-3xl border border-white/10">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+            <div>
+              <div class="text-xs font-bold uppercase tracking-widest text-indigo-400 mb-1">On-Device Benchmarks</div>
+              <h3 class="text-xl sm:text-2xl font-extrabold text-white">Model Speed &amp; Memory Comparison</h3>
+            </div>
+            <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-[11px] font-mono text-neutral-300">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              Measured on 8 GB ARM64 (vivo I2301 • DotProd + I8MM)
+            </span>
+          </div>
+
+          <div class="space-y-4">
+            <div>
+              <div class="flex items-center justify-between text-xs mb-1.5">
+                <span class="font-semibold text-white">SmolLM2 360M <span class="text-neutral-400 font-normal">(Q4_K_M • ~245 MB)</span></span>
+                <span class="font-mono text-emerald-400 font-bold">~34.0 t/s</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-white/5 overflow-hidden">
+                <div class="h-full rounded-full bg-gradient-to-r from-emerald-400 to-cyan-400" style="width: 92%;"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between text-xs mb-1.5">
+                <span class="font-semibold text-white">Qwen 2.5 0.5B Instruct <span class="text-neutral-400 font-normal">(Q4_K_M • ~398 MB)</span></span>
+                <span class="font-mono text-emerald-400 font-bold">26.7 t/s</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-white/5 overflow-hidden">
+                <div class="h-full rounded-full bg-gradient-to-r from-indigo-400 to-cyan-400" style="width: 74%;"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between text-xs mb-1.5">
+                <span class="font-semibold text-white">Llama 3.2 1B Instruct <span class="text-neutral-400 font-normal">(Q4_K_M • ~820 MB)</span></span>
+                <span class="font-mono text-indigo-300 font-bold">~19.5 t/s</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-white/5 overflow-hidden">
+                <div class="h-full rounded-full bg-gradient-to-r from-indigo-500 to-purple-400" style="width: 55%;"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between text-xs mb-1.5">
+                <span class="font-semibold text-white">MiniCPM-V 4.7 1B Vision <span class="text-neutral-400 font-normal">(Qwen3.5 • ~641 MB)</span></span>
+                <span class="font-mono text-indigo-300 font-bold">18.7 t/s</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-white/5 overflow-hidden">
+                <div class="h-full rounded-full bg-gradient-to-r from-purple-500 to-pink-400" style="width: 52%;"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between text-xs mb-1.5">
+                <span class="font-semibold text-white">LFM2.5 8B-A1B MoE <span class="text-neutral-400 font-normal">(IQ2_XXS • 1B Active • ~2.7 GB)</span></span>
+                <span class="font-mono text-pink-300 font-bold">~16.2 t/s</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-white/5 overflow-hidden">
+                <div class="h-full rounded-full bg-gradient-to-r from-pink-500 to-rose-400" style="width: 45%;"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between text-xs mb-1.5">
+                <span class="font-semibold text-white">Qwen3 4B <span class="text-neutral-400 font-normal">(Q4_K_M • ~2.33 GB)</span></span>
+                <span class="font-mono text-purple-300 font-bold">~9.8 t/s</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-white/5 overflow-hidden">
+                <div class="h-full rounded-full bg-gradient-to-r from-purple-600 to-indigo-500" style="width: 28%;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
       </div>
     </section>
 

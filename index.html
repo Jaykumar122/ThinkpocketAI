@@ -6,15 +6,15 @@
   <title>Thinkpocket AI — On-Device Private LLM & Generative Studio</title>
   
   <!-- SEO Meta Tags -->
-  <meta name="description" content="Thinkpocket AI is a fully on-device private LLM runner for mobile. Run open-source GGUF models, multimodal diffusion, and offline RAG with llama.cpp C++ bindings. Zero cloud. Zero tracking. 100% private.">
-  <meta name="keywords" content="Thinkpocket AI, on-device LLM, mobile AI, llama.cpp, GGUF, Flutter, Android AI, offline LLM, private AI, MobileDiffusion, Hugging Face mobile">
+  <meta name="description" content="Thinkpocket AI is a fully on-device private LLM & multimodal studio for mobile. Powered by Thinkpocket Engine (custom C++ ARM64 NEON/DotProd/I8MM runtime) for GGUF models, Qwen3.5/MiniCPM-V 4.7, offline diffusion, and RAG. Zero cloud. 100% private.">
+  <meta name="keywords" content="Thinkpocket AI, Thinkpocket Engine, on-device LLM, mobile AI, GGUF, MiniCPM-V 4.7, Qwen3.5, Flutter, Android AI, offline LLM, private AI, MobileDiffusion, Hugging Face mobile">
   <meta name="author" content="Thinkpocket AI Team">
   <meta name="theme-color" content="#06070a">
   
   <!-- Open Graph / Social Meta -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="Thinkpocket AI — Intelligence in your pocket. Purely on-device.">
-  <meta property="og:description" content="Run state-of-the-art open LLMs and multimodal AI directly on your smartphone. 100% private. Zero cloud servers. Powered by llama.cpp.">
+  <meta property="og:description" content="Run state-of-the-art open LLMs, vision models, and offline diffusion directly on your smartphone. 100% private. Zero cloud servers. Powered by Thinkpocket Engine.">
   <meta property="og:image" content="assets/images/app_logo.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Thinkpocket AI — Fully On-Device Mobile LLM">
@@ -32,8 +32,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>
-  <link rel="preload" as="style" href="style.css?v=20261205_01">
-  <link rel="preload" as="image" href="assets/screenshots/qa_home_screen.webp?v=20261206_01" fetchpriority="high">
+  <link rel="preload" as="style" href="style.css?v=20261206_02">
+  <link rel="preload" as="image" href="assets/screenshots/qa_home_screen.webp?v=20261206_02" fetchpriority="high">
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
   <!-- Tailwind CSS CDN for utility classes -->
@@ -60,7 +60,7 @@
   </script>
 
   <!-- Main Stylesheet (Apple Aesthetics & Custom Animations) -->
-  <link rel="stylesheet" href="style.css?v=20261205_01">
+  <link rel="stylesheet" href="style.css?v=20261206_02">
 </head>
 <body class="bg-black text-white antialiased selection:bg-indigo-500 selection:text-white">
 
@@ -202,7 +202,7 @@
 
       <!-- Subtitle -->
       <p class="max-w-2xl sm:max-w-3xl text-neutral-400 text-base sm:text-lg md:text-xl font-normal leading-relaxed mb-10">
-        Run quantized GGUF models (from lightweight 135M up to 8B parameters) directly on your smartphone NPU and GPU with native <span class="text-white font-medium">llama.cpp</span> C++ bindings on background isolates. Absolute privacy, streaming tokens, multimodal generation, and zero data leaves your phone.
+        Run quantized GGUF &amp; I-Quant models (from lightweight 135M up to 8B MoE &amp; MiniCPM-V 4.7 Vision) directly on your smartphone CPU/NPU with our custom <span class="text-white font-medium">Thinkpocket Engine</span> C++ runtime (NEON + DotProd + I8MM). Absolute privacy, streaming tokens, on-device diffusion, and zero data leaves your phone.
       </p>
 
       <!-- Primary Action CTAs -->
@@ -306,12 +306,12 @@
                 <!-- Live Motion Overlays (Active during specific chapters) -->
                 <div class="live-token-stream-overlay hidden-overlay" id="scrolly-token-overlay">
                   <div class="token-stream-header">
-                    <span>libllama.so ARM64 SIMD</span>
+                    <span>thinkpocket_engine ARM64 SIMD</span>
                     <span class="text-emerald-400">52.4 t/s</span>
                   </div>
                   <div class="token-chips-wrap">
                     <span class="live-token-chip">On-Device</span>
-                    <span class="live-token-chip">llama.cpp</span>
+                    <span class="live-token-chip">DotProd+I8MM</span>
                     <span class="live-token-chip">NEON</span>
                     <span class="live-token-chip">Zero-Cloud</span>
                   </div>
@@ -328,10 +328,10 @@
 
                 <!-- Phone Display Images (Pre-rendered 4 Layers for Seamless Zero-Black Crossfade) -->
                 <div class="phone-screen-display relative w-full h-full">
-                  <img id="scrolly-img-0" src="assets/screenshots/qa_home_screen.webp?v=20261206_01" alt="Thinkpocket AI Act 01" class="scrolly-screen-layer active" decoding="async">
-                  <img id="scrolly-img-1" src="assets/screenshots/qa_dashboard.webp?v=20261206_01" alt="Thinkpocket AI Act 02" class="scrolly-screen-layer" loading="lazy" decoding="async">
-                  <img id="scrolly-img-2" src="assets/screenshots/qa_models_screen.webp?v=20261206_01" alt="Thinkpocket AI Act 03" class="scrolly-screen-layer" loading="lazy" decoding="async">
-                  <img id="scrolly-img-3" src="assets/screenshots/qa_create_studio.webp?v=20261206_01" alt="Thinkpocket AI Act 04" class="scrolly-screen-layer" loading="lazy" decoding="async">
+                  <img id="scrolly-img-0" src="assets/screenshots/qa_home_screen.webp?v=20261206_02" alt="Thinkpocket AI Act 01" class="scrolly-screen-layer active" decoding="async">
+                  <img id="scrolly-img-1" src="assets/screenshots/qa_dashboard.webp?v=20261206_02" alt="Thinkpocket AI Act 02" class="scrolly-screen-layer" loading="lazy" decoding="async">
+                  <img id="scrolly-img-2" src="assets/screenshots/qa_models_screen.webp?v=20261206_02" alt="Thinkpocket AI Act 03" class="scrolly-screen-layer" loading="lazy" decoding="async">
+                  <img id="scrolly-img-3" src="assets/screenshots/qa_create_studio.webp?v=20261206_02" alt="Thinkpocket AI Act 04" class="scrolly-screen-layer" loading="lazy" decoding="async">
                 </div>
 
                 <!-- Screen Glare Reflection -->
@@ -396,7 +396,7 @@
             </h2>
             <div class="dotted-line-accent my-4 max-w-xs"></div>
             <p class="text-neutral-400 text-sm sm:text-base leading-relaxed mb-6">
-              Zero network latency. Heavy inference runs on a background Flutter isolate connected to <code class="text-indigo-300 font-mono text-xs">libllama.so</code> via Dart FFI, locking your UI at a buttery 120Hz.
+              Zero network latency. Heavy inference runs on our custom C++ <code class="text-indigo-300 font-mono text-xs">libthinkpocket_engine.so</code> runtime with ARM64 DotProd &amp; I8MM kernels, locking your UI at a buttery 120Hz.
             </p>
             <div class="tactile-barcode">
               <span>|||| | |||| | || |||</span>
@@ -623,7 +623,7 @@
                     <div class="token-stream-header">
                       <span class="flex items-center gap-1.5">
                         <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
-                        <span>libllama.so Isolate</span>
+                        <span>Thinkpocket Engine</span>
                       </span>
                       <span id="live-tps-badge" class="text-emerald-400">42.8 t/s</span>
                     </div>
@@ -672,7 +672,7 @@
 
                   <!-- Active Screen Image Showcase -->
                   <div class="phone-screen-display">
-                    <img id="active-phone-img" src="assets/screenshots/qa_home_screen.webp?v=20261206_01" alt="Thinkpocket AI App Interface" class="w-full h-full object-contain rounded-[30px] transition-opacity duration-300" loading="lazy" decoding="async">
+                    <img id="active-phone-img" src="assets/screenshots/qa_home_screen.webp?v=20261206_02" alt="Thinkpocket AI App Interface" class="w-full h-full object-contain rounded-[30px] transition-opacity duration-300" loading="lazy" decoding="async">
                   </div>
 
                   <!-- Glass Glare Reflection Overlay -->
@@ -846,7 +846,7 @@
           </h2>
           <div class="dotted-line-emerald my-6 max-w-md mx-auto"></div>
           <p class="text-neutral-400 text-base sm:text-lg">
-            See how Thinkpocket AI generates answers token-by-token using native llama.cpp isolates without waiting for a remote cloud server.
+            See how Thinkpocket AI generates answers token-by-token using the custom native Thinkpocket Engine C++ runtime without waiting for a remote cloud server.
           </p>
         </div>
 
@@ -941,7 +941,7 @@
                     🔒 Privacy & Offline Advantage
                   </button>
                   <button class="sim-spark px-3 py-1.5 rounded-lg text-xs bg-white/5 hover:bg-white/15 text-neutral-300 border border-white/10 transition-colors" data-prompt="Write a concise Dart isolate worker function for background inference.">
-                    ⚡ Dart FFI Isolate Code
+                    ⚡ Thinkpocket Engine JNI Code
                   </button>
                 </div>
               </div>
@@ -1020,7 +1020,7 @@
 
               <!-- Bottom Indicator -->
               <div class="pt-3 border-t border-white/10 text-[11px] text-neutral-500 flex items-center justify-between">
-                <span>Native Engine: libllama.so (ARM64-v8a NEON)</span>
+                <span>Native Engine: libthinkpocket_engine.so (ARM64 DotProd+I8MM)</span>
                 <span class="text-emerald-400 flex items-center gap-1">
                   <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Air-Gapped
                 </span>
@@ -1072,10 +1072,10 @@
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
                   </svg>
                 </div>
-                <div class="text-xs font-bold uppercase tracking-widest text-indigo-400 mb-2">Native Fllama & llama.cpp Engine</div>
-                <h3 class="text-2xl sm:text-3xl font-extrabold text-white mb-4">Dedicated Dart Isolate & JNI Architecture</h3>
+                <div class="text-xs font-bold uppercase tracking-widest text-indigo-400 mb-2">Custom C++17 Thinkpocket Engine</div>
+                <h3 class="text-2xl sm:text-3xl font-extrabold text-white mb-4">Zero-Dependency Native JNI &amp; Multi-ISA Kernel Dispatch</h3>
                 <p class="text-neutral-400 text-sm sm:text-base leading-relaxed max-w-xl">
-                  Heavy LLM inference runs on a background isolate thread wired directly to <code class="text-indigo-300 font-mono text-xs px-1.5 py-0.5 rounded bg-white/10">libllama.so</code> and official <code class="text-indigo-300 font-mono text-xs px-1.5 py-0.5 rounded bg-white/10">fllama</code> JNI bindings. Features asynchronous FIFO memory locking—strict single-model invariant, zero memory leaks, and locked 120Hz Flutter UI.
+                  Powered by our own <code class="text-indigo-300 font-mono text-xs px-1.5 py-0.5 rounded bg-white/10">libthinkpocket_engine.so</code> C++ runtime—zero third-party inference dependencies. Automatically dispatches ARMv8.2 <code class="text-indigo-300 font-mono text-xs px-1.5 py-0.5 rounded bg-white/10">DotProd</code> and ARMv8.6 <code class="text-indigo-300 font-mono text-xs px-1.5 py-0.5 rounded bg-white/10">I8MM</code> kernels for Qwen3.5 Gated DeltaNet, Spark2, LFM2-MoE, and I-Quants while keeping the Flutter UI locked at 120Hz.
                 </p>
               </div>
 
@@ -1085,11 +1085,11 @@
                   <div class="w-2.5 h-2.5 rounded-full bg-emerald-400"></div>
                   <span class="text-neutral-300">UI Thread (Flutter 120Hz)</span>
                 </div>
-                <div class="text-neutral-500 hidden sm:block">⇄ SendPort / ReceivePort ⇄</div>
-                <div class="text-neutral-500 sm:hidden">↓ Background Isolate Channel ↓</div>
+                <div class="text-neutral-500 hidden sm:block">⇄ Android JNI Channel ⇄</div>
+                <div class="text-neutral-500 sm:hidden">↓ Native JNI Bridge ↓</div>
                 <div class="flex items-center gap-2">
                   <div class="w-2.5 h-2.5 rounded-full bg-indigo-400"></div>
-                  <span class="text-neutral-300">Isolate Thread (Fllama & C++)</span>
+                  <span class="text-neutral-300">Thinkpocket Engine (C++17)</span>
                 </div>
               </div>
             </div>
@@ -1342,7 +1342,7 @@
                   <!-- Target 2: Diffusion Latent Canvas (Hidden initially) -->
                   <div id="pg-target-diffusion" class="playground-target-item hidden p-5 rounded-2xl bg-neutral-900 border border-pink-500/40 shadow-2xl">
                     <div class="relative w-full h-44 rounded-xl overflow-hidden mb-3 bg-black">
-                      <img src="assets/screenshots/qa_create_studio_active.webp?v=20261206_01" class="w-full h-full object-cover rounded-xl" alt="Diffusion Preview" loading="lazy" decoding="async">
+                      <img src="assets/screenshots/qa_create_studio_active.webp?v=20261206_02" class="w-full h-full object-cover rounded-xl" alt="Diffusion Preview" loading="lazy" decoding="async">
                       <div class="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-pink-500/30 border border-pink-500/50 text-[10px] font-bold text-pink-300">
                         Step 20/20 (1.2s)
                       </div>
@@ -1361,7 +1361,7 @@
                     <div class="w-full bg-white/10 rounded-full h-2 overflow-hidden mb-2">
                       <div class="bg-gradient-to-r from-cyan-400 to-indigo-500 h-full rounded-full" style="width: 82%;"></div>
                     </div>
-                    <div class="text-[10px] text-neutral-500 font-mono">llama.cpp Isolate • 0 dropped frames</div>
+                    <div class="text-[10px] text-neutral-500 font-mono">Thinkpocket Engine • 0 dropped frames</div>
                   </div>
 
                   <!-- Target 4: Air-Gap Shield (Hidden initially) -->
@@ -1829,7 +1829,7 @@
           <div class="lg:col-span-7 flex justify-center order-first lg:order-last">
             <div class="relative max-w-xs sm:max-w-md w-full">
               <div class="tour-phone-frame relative p-3 rounded-[40px] bg-neutral-900 border-2 border-white/20 shadow-2xl overflow-hidden">
-                <img id="tour-main-img" src="assets/screenshots/qa_home_screen.webp?v=20261206_01" alt="Thinkpocket AI Screen Tour" class="w-full rounded-[32px] object-cover transition-opacity duration-300" loading="lazy" decoding="async">
+                <img id="tour-main-img" src="assets/screenshots/qa_home_screen.webp?v=20261206_02" alt="Thinkpocket AI Screen Tour" class="w-full rounded-[32px] object-cover transition-opacity duration-300" loading="lazy" decoding="async">
                 <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none rounded-[32px]"></div>
               </div>
             </div>
@@ -1838,7 +1838,7 @@
           <!-- Left Tab Switcher List (Rendered below frame on mobile) -->
           <div class="lg:col-span-5 space-y-3 sm:space-y-4 order-last lg:order-first">
             
-            <div class="tour-card active p-4 sm:p-6 rounded-2xl glass-card border border-white/15 cursor-pointer transition-all duration-300" data-tour-img="assets/screenshots/qa_home_screen.webp?v=20261206_01">
+            <div class="tour-card active p-4 sm:p-6 rounded-2xl glass-card border border-white/15 cursor-pointer transition-all duration-300" data-tour-img="assets/screenshots/qa_home_screen.webp?v=20261206_02">
               <div class="flex items-center gap-3 mb-2">
                 <span class="w-8 h-8 rounded-xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center font-bold text-xs">01</span>
                 <h3 class="text-base sm:text-lg font-bold text-white">Serene Chat & X Design Language</h3>
@@ -1848,7 +1848,7 @@
               </p>
             </div>
 
-            <div class="tour-card p-4 sm:p-6 rounded-2xl glass-card border border-white/5 cursor-pointer transition-all duration-300" data-tour-img="assets/screenshots/qa_qwen_search.webp?v=20261206_01">
+            <div class="tour-card p-4 sm:p-6 rounded-2xl glass-card border border-white/5 cursor-pointer transition-all duration-300" data-tour-img="assets/screenshots/qa_qwen_search.webp?v=20261206_02">
               <div class="flex items-center gap-3 mb-2">
                 <span class="w-8 h-8 rounded-xl bg-purple-500/20 text-purple-400 flex items-center justify-center font-bold text-xs">02</span>
                 <h3 class="text-base sm:text-lg font-bold text-white">Hugging Face GGUF Search</h3>
@@ -1858,7 +1858,7 @@
               </p>
             </div>
 
-            <div class="tour-card p-4 sm:p-6 rounded-2xl glass-card border border-white/5 cursor-pointer transition-all duration-300" data-tour-img="assets/screenshots/qa_create_studio_active.webp?v=20261206_01">
+            <div class="tour-card p-4 sm:p-6 rounded-2xl glass-card border border-white/5 cursor-pointer transition-all duration-300" data-tour-img="assets/screenshots/qa_create_studio_active.webp?v=20261206_02">
               <div class="flex items-center gap-3 mb-2">
                 <span class="w-8 h-8 rounded-xl bg-pink-500/20 text-pink-400 flex items-center justify-center font-bold text-xs">03</span>
                 <h3 class="text-base sm:text-lg font-bold text-white">3-Engine Multimodal Studio</h3>
@@ -1868,7 +1868,7 @@
               </p>
             </div>
 
-            <div class="tour-card p-4 sm:p-6 rounded-2xl glass-card border border-white/5 cursor-pointer transition-all duration-300" data-tour-img="assets/screenshots/qa_final_create_sheet.webp?v=20261206_01">
+            <div class="tour-card p-4 sm:p-6 rounded-2xl glass-card border border-white/5 cursor-pointer transition-all duration-300" data-tour-img="assets/screenshots/qa_final_create_sheet.webp?v=20261206_02">
               <div class="flex items-center gap-3 mb-2">
                 <span class="w-8 h-8 rounded-xl bg-rose-500/20 text-rose-400 flex items-center justify-center font-bold text-xs">04</span>
                 <h3 class="text-base sm:text-lg font-bold text-white">Creation Bottom Sheet</h3>
@@ -1878,7 +1878,7 @@
               </p>
             </div>
 
-            <div class="tour-card p-4 sm:p-6 rounded-2xl glass-card border border-white/5 cursor-pointer transition-all duration-300" data-tour-img="assets/screenshots/qa_dashboard.webp?v=20261206_01">
+            <div class="tour-card p-4 sm:p-6 rounded-2xl glass-card border border-white/5 cursor-pointer transition-all duration-300" data-tour-img="assets/screenshots/qa_dashboard.webp?v=20261206_02">
               <div class="flex items-center gap-3 mb-2">
                 <span class="w-8 h-8 rounded-xl bg-cyan-500/20 text-cyan-400 flex items-center justify-center font-bold text-xs">05</span>
                 <h3 class="text-base sm:text-lg font-bold text-white">Unlimited Local AI & Telemetry</h3>
@@ -1888,7 +1888,7 @@
               </p>
             </div>
 
-            <div class="tour-card p-4 sm:p-6 rounded-2xl glass-card border border-white/5 cursor-pointer transition-all duration-300" data-tour-img="assets/screenshots/qa_vault_screen.webp?v=20261206_01">
+            <div class="tour-card p-4 sm:p-6 rounded-2xl glass-card border border-white/5 cursor-pointer transition-all duration-300" data-tour-img="assets/screenshots/qa_vault_screen.webp?v=20261206_02">
               <div class="flex items-center gap-3 mb-2">
                 <span class="w-8 h-8 rounded-xl bg-yellow-500/20 text-yellow-400 flex items-center justify-center font-bold text-xs">06</span>
                 <h3 class="text-base sm:text-lg font-bold text-white">Pocket Vault & 384-D Vector RAG</h3>
@@ -2022,10 +2022,10 @@
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           
           <div class="glass-card p-6 rounded-2xl border border-white/10">
-            <div class="text-xs uppercase tracking-wider font-bold text-indigo-400 mb-2">Native Bindings</div>
-            <div class="text-lg font-bold text-white mb-3">llama.cpp via FFI</div>
+            <div class="text-xs uppercase tracking-wider font-bold text-indigo-400 mb-2">Custom Runtime</div>
+            <div class="text-lg font-bold text-white mb-3">Thinkpocket Engine (C++17)</div>
             <p class="text-xs text-neutral-400 leading-relaxed">
-              Compiled using Android NDK 28 with CMake. Leverages ARM64-v8a NEON SIMD vector extensions for ultra-fast on-device matrix multiplication.
+              Compiled with Android NDK &amp; CMake (16KB page-aligned). Dispatches ARM64 NEON, DotProd, and I8MM kernels for Qwen3.5, Spark2, LFM2-MoE, and I-Quants.
             </p>
           </div>
 
@@ -2318,6 +2318,6 @@
   </aside>
 
   <!-- Scripts -->
-  <script src="app.js?v=20261205_01" defer></script>
+  <script src="app.js?v=20261206_02" defer></script>
 </body>
 </html>

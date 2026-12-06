@@ -107,8 +107,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const videoSteps = [
     {
       id: 'chat',
-      screen: 'assets/screenshots/qa_home_screen.webp?v=20261206_01',
-      caption: '1/6: Serene Chat & X Design: likes, bookmarks, TTS voice, spark chips & live token streaming (50+ t/s)...',
+      screen: 'assets/screenshots/qa_home_screen.webp?v=20261206_02',
+      caption: '1/6: Serene Chat & X Design: MiniCPM-V 4.7, Qwen 2.5, TTS voice, spark chips & live token streaming...',
       cursor: { top: '76%', left: '86%' },
       timeStart: 0,
       timeEnd: 3,
@@ -116,31 +116,31 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     {
       id: 'search',
-      screen: 'assets/screenshots/qa_qwen_search.webp?v=20261206_01',
-      caption: '2/6: In-App Hugging Face Explorer: Live search & 1-tap download for Qwen, DeepSeek & SmolLM...',
+      screen: 'assets/screenshots/qa_qwen_search.webp?v=20261206_02',
+      caption: '2/6: In-App Hugging Face Explorer: 91+ verified models & 1-tap GGUF/I-Quant downloads...',
       cursor: { top: '22%', left: '45%' },
       timeStart: 3,
       timeEnd: 6
     },
     {
       id: 'studio',
-      screen: 'assets/screenshots/qa_create_studio_active.webp?v=20261206_01',
-      caption: '3/6: 3-Engine Multimodal Studio: Qwen-Image 2.1 Turbo 7B DiT offline, Local SLM SVG, & AnimateDiff on GPU...',
+      screen: 'assets/screenshots/qa_create_studio_active.webp?v=20261206_02',
+      caption: '3/6: On-Device Diffusion Studio: Realistic Vision 5.1 & MobileDiffusion on Thinkpocket Engine...',
       cursor: { top: '78%', left: '50%' },
       timeStart: 6,
       timeEnd: 9
     },
     {
       id: 'models',
-      screen: 'assets/screenshots/qa_models_screen.webp?v=20261206_01',
-      caption: '4/6: Dynamic RAM safety guard: 11.7 GB verified safe for 7B-8B Q4_K_M weights with 0 MB startup RAM...',
+      screen: 'assets/screenshots/qa_models_screen.webp?v=20261206_02',
+      caption: '4/6: Dynamic RAM safety guard: Real-time device RAM & CPU core profiling with 0 MB startup RAM...',
       cursor: { top: '23%', left: '50%' },
       timeStart: 9,
       timeEnd: 12
     },
     {
       id: 'dashboard',
-      screen: 'assets/screenshots/qa_dashboard.webp?v=20261206_01',
+      screen: 'assets/screenshots/qa_dashboard.webp?v=20261206_02',
       caption: '5/6: Unlimited Local AI & Telemetry: ZERO LIMITS, no daily quotas, AVX2 acceleration, 0 KB to cloud...',
       cursor: { top: '35%', left: '68%' },
       timeStart: 12,
@@ -148,7 +148,7 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     {
       id: 'vault',
-      screen: 'assets/screenshots/qa_vault_screen.webp?v=20261206_01',
+      screen: 'assets/screenshots/qa_vault_screen.webp?v=20261206_02',
       caption: '6/6: Pocket Vault & 100% Offline RAG: 384-D Vector DB cosine index & 1-tap "Chat with Doc"...',
       cursor: { top: '34%', left: '38%' },
       timeStart: 15,
@@ -623,41 +623,33 @@ Unlike classical binary switches that must be strictly **0 or 1**, a quantum sys
 
 Running LLMs locally via **Thinkpocket AI** fundamentally transforms data security:
 
-1. **True Air-Gapped Privacy**: Every token generation is performed directly inside your smartphone RAM using \`libllama.so\` ARM64 NEON SIMD kernels. Not a single byte is transmitted over the cellular or WiFi network.
+1. **True Air-Gapped Privacy**: Every token generation is performed directly inside your smartphone RAM using \`libthinkpocket_engine.so\` ARM64 NEON, DotProd, and I8MM kernels. Not a single byte is transmitted over the cellular or WiFi network.
 2. **Permanent Cost Independence**: Eliminates recurring monthly API subscriptions and cloud tokens. Once downloaded, the model is yours to run forever without rate limits.
 3. **Instantaneous Availability**: Works 30,000 feet in the air, during subway commutes, or in deep remote areas without any signal.
 4. **Uncensored Personal Memory**: Your private documents, diary entries, and confidential business plans stay strictly locked in local encrypted SQLite.`,
 
-    code: `### ⚡ Dart Isolate Worker for High-Performance Inference
+    code: `### ⚡ Thinkpocket Engine Native JNI Bridge
 
-Here is how Thinkpocket AI routes inference to background threads to guarantee a locked 120Hz UI:
+Here is how Thinkpocket AI routes inference to the custom C++17 native runtime to guarantee a locked 120Hz UI:
 
 \`\`\`dart
-import 'dart:isolate';
-import 'package:llama_cpp_dart/llama_cpp_dart.dart';
+import 'package:flutter/services.dart';
 
-/// Worker isolate spawn entry
-void llamaWorkerIsolate(SendPort uiSendPort) {
-  final workerReceivePort = ReceivePort();
-  uiSendPort.send(workerReceivePort.sendPort);
+/// Native Thinkpocket Engine JNI bridge
+class ThinkpocketEngineBridge {
+  static const _channel = MethodChannel('com.thinkpocket.ai.thinkpocket/minicpmv47');
 
-  LlamaProcessor? processor;
-
-  workerReceivePort.listen((message) {
-    if (message is LoadModelCommand) {
-      processor = LlamaProcessor(message.modelPath);
-      uiSendPort.send(StatusEvent.modelLoaded);
-    } else if (message is GeneratePromptCommand) {
-      processor?.streamTokens(message.prompt).listen(
-        (token) => uiSendPort.send(TokenEvent(token)),
-        onDone: () => uiSendPort.send(GenerationDoneEvent()),
-      );
-    }
-  });
+  Future<void> loadModel(String modelPath, {int contextSize = 2048}) async {
+    await _channel.invokeMethod('loadModel', {
+      'modelPath': modelPath,
+      'contextSize': contextSize,
+      'threads': 0, // Auto-detects fast performance cores
+    });
+  }
 }
 \`\`\`
 
-*Zero UI drops. Native C++ matrix operations via FFI.*`,
+*Zero third-party inference dependencies. Native ARM64 DotProd + I8MM matrix operations.*`,
 
     nda: `### 🔒 Non-Disclosure Agreement (Local Air-Gapped Draft)
 
@@ -675,7 +667,7 @@ void llamaWorkerIsolate(SendPort uiSendPort) {
 
 Thinkpocket AI successfully loaded **{MODEL_NAME}** on background Isolate #1.
 
-- **Engine Bindings**: \`llama.cpp\` & \`fllama\` via Dart FFI / JNI
+- **Engine Runtime**: Custom \`Thinkpocket Engine\` (\`libthinkpocket_engine.so\`) via JNI
 - **Architecture**: ARM64-v8a NEON SIMD
 - **Quantization**: Q4_K_M (Lossless 4-bit)
 - **Zero Cloud Traffic**: Verified (0 bytes sent)
@@ -857,7 +849,7 @@ Your mobile device is running a true 8B parameter foundation model entirely offl
       <div class="ai-response text-neutral-200 text-xs leading-relaxed space-y-2">
         <div class="text-white font-bold text-sm mb-1">🛡️ Why On-Device AI is the Future of Personal Computing</div>
         <p>Running LLMs locally via <strong class="text-white font-semibold">Thinkpocket AI</strong> fundamentally transforms data security:</p>
-        <p>1. <strong class="text-white font-semibold">True Air-Gapped Privacy</strong>: Every token generation is performed directly inside your smartphone RAM using <code class="px-1.5 py-0.5 rounded bg-white/10 text-indigo-300 font-mono text-[11px]">libllama.so</code> ARM64 NEON SIMD kernels. 0 bytes sent over the network.</p>
+        <p>1. <strong class="text-white font-semibold">True Air-Gapped Privacy</strong>: Every token generation is performed directly inside your smartphone RAM using <code class="px-1.5 py-0.5 rounded bg-white/10 text-indigo-300 font-mono text-[11px]">libthinkpocket_engine.so</code> ARM64 DotProd &amp; I8MM kernels. 0 bytes sent over the network.</p>
         <p>2. <strong class="text-white font-semibold">Permanent Cost Independence</strong>: Eliminates recurring monthly API subscriptions and cloud tokens. Run models forever with zero rate limits.</p>
         <p>3. <strong class="text-white font-semibold">Instantaneous Availability</strong>: Operates 100% offline in airplane mode or during subway commutes.</p>
         <p>4. <strong class="text-white font-semibold">Uncensored Personal Memory</strong>: Private documents stay strictly locked in local encrypted SQLite.</p>
@@ -1317,7 +1309,7 @@ Your mobile device is running a true 8B parameter foundation model entirely offl
         transY: 0,
         scaleDesktop: 1.05,
         scaleMobile: 0.86,
-        screen: 'assets/screenshots/qa_home_screen.webp?v=20261206_01',
+        screen: 'assets/screenshots/qa_home_screen.webp?v=20261206_02',
         watermark: 'SILICON SOVEREIGNTY',
         island: '✦ Snapdragon NPU • 48.2 t/s',
         halo: 'radial-gradient(circle, rgba(99, 102, 241, 0.32) 0%, rgba(168, 85, 247, 0.16) 45%, transparent 70%)',
@@ -1333,7 +1325,7 @@ Your mobile device is running a true 8B parameter foundation model entirely offl
         transY: 0,
         scaleDesktop: 1.08,
         scaleMobile: 0.86,
-        screen: 'assets/screenshots/qa_dashboard.webp?v=20261206_01',
+        screen: 'assets/screenshots/qa_dashboard.webp?v=20261206_02',
         watermark: 'AIR-GAPPED PRIVACY',
         island: '🛡️ 0 KB Cloud • Air-Gapped',
         halo: 'radial-gradient(circle, rgba(16, 185, 129, 0.3) 0%, rgba(6, 182, 212, 0.16) 45%, transparent 70%)',
@@ -1349,9 +1341,9 @@ Your mobile device is running a true 8B parameter foundation model entirely offl
         transY: -10,
         scaleDesktop: 1.15,
         scaleMobile: 0.90,
-        screen: 'assets/screenshots/qa_models_screen.webp?v=20261206_01',
+        screen: 'assets/screenshots/qa_models_screen.webp?v=20261206_02',
         watermark: 'STREAMING VELOCITY',
-        island: '⚡ libllama.so • 52.4 t/s',
+        island: '⚡ Thinkpocket Engine • 52.4 t/s',
         halo: 'radial-gradient(circle, rgba(6, 182, 212, 0.3) 0%, rgba(99, 102, 241, 0.22) 45%, transparent 70%)',
         overlay: 'token'
       },
@@ -1365,7 +1357,7 @@ Your mobile device is running a true 8B parameter foundation model entirely offl
         transY: 0,
         scaleDesktop: 1.08,
         scaleMobile: 0.86,
-        screen: 'assets/screenshots/qa_create_studio.webp?v=20261206_01',
+        screen: 'assets/screenshots/qa_create_studio.webp?v=20261206_02',
         watermark: 'MULTIMODAL STUDIO',
         island: '🎨 MobileDiffusion Active',
         halo: 'radial-gradient(circle, rgba(236, 72, 153, 0.32) 0%, rgba(168, 85, 247, 0.18) 45%, transparent 70%)',

@@ -141,7 +141,7 @@ document.addEventListener('DOMContentLoaded', () => {
     {
       id: 'dashboard',
       screen: 'assets/screenshots/qa_dashboard.webp?v=20261206_02',
-      caption: '5/6: Unlimited Local AI & Telemetry: ZERO LIMITS, no daily quotas, AVX2 acceleration, 0 KB to cloud...',
+      caption: '5/6: Unlimited Local AI & Telemetry: ZERO LIMITS, no daily quotas, ARM64 DotProd+I8MM kernels, 0 KB to cloud...',
       cursor: { top: '35%', left: '68%' },
       timeStart: 12,
       timeEnd: 15
@@ -616,7 +616,7 @@ Unlike classical binary switches that must be strictly **0 or 1**, a quantum sys
 
 ### 📋 Extracted Action Items:
 - **Benchmark Target**: Achieve ≥ 45 tokens/sec sustained throughput.
-- **Hardware Architecture**: Target Qualcomm Snapdragon 8 Gen 2/3 NPU vector registers.
+- **Hardware Architecture**: ARM64-v8a CPU (NEON + DotProd + I8MM) vector registers.
 - **Privacy Status**: 100% processed locally on device. Zero audio data left your phone microphone buffer.`,
 
     privacy: `### 🛡️ Why On-Device AI is the Future of Personal Computing
@@ -1311,7 +1311,7 @@ Your mobile device is running a true 8B parameter foundation model entirely offl
         scaleMobile: 0.86,
         screen: 'assets/screenshots/qa_home_screen.webp?v=20261206_02',
         watermark: 'SILICON SOVEREIGNTY',
-        island: '✦ Snapdragon NPU • 48.2 t/s',
+        island: '✦ ARM64 DotProd+I8MM • 26.7 t/s',
         halo: 'radial-gradient(circle, rgba(99, 102, 241, 0.32) 0%, rgba(168, 85, 247, 0.16) 45%, transparent 70%)',
         overlay: null
       },
@@ -1343,7 +1343,7 @@ Your mobile device is running a true 8B parameter foundation model entirely offl
         scaleMobile: 0.90,
         screen: 'assets/screenshots/qa_models_screen.webp?v=20261206_02',
         watermark: 'STREAMING VELOCITY',
-        island: '⚡ Thinkpocket Engine • 52.4 t/s',
+        island: '⚡ Thinkpocket Engine • 18.7 t/s',
         halo: 'radial-gradient(circle, rgba(6, 182, 212, 0.3) 0%, rgba(99, 102, 241, 0.22) 45%, transparent 70%)',
         overlay: 'token'
       },

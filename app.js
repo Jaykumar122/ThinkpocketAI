@@ -2040,7 +2040,10 @@ Your mobile device is running a true 8B parameter foundation model entirely offl
     { name: 'Qwen 2.5 Coder 1.5B', short: 'Qwen Coder 1.5B', decode: 15.5, prefill: 78.0, ramFreePct: 65, capability: 73, spec: 'Q4_K_M • 986 MB' },
     { name: 'DeepSeek-R1 Distill 1.5B', short: 'DeepSeek-R1 1.5B', decode: 15.4, prefill: 76.0, ramFreePct: 63, capability: 78, spec: 'Q4_K_M • 1.04 GB' },
     { name: 'Nemotron 3.5 Bolt E4B', short: 'Nemotron E4B', decode: 10.0, prefill: 52.0, ramFreePct: 48, capability: 83, spec: 'Q4_K_M • 2.5 GB' },
-    { name: 'Qwen3 4B (Q4_K_M)', short: 'Qwen3 4B', decode: 9.8, prefill: 49.0, ramFreePct: 49, capability: 88, spec: 'Q4_K_M • 2.33 GB' }
+    { name: 'Qwen3 4B (Q4_K_M)', short: 'Qwen3 4B', decode: 9.8, prefill: 49.0, ramFreePct: 49, capability: 88, spec: 'Q4_K_M • 2.33 GB' },
+    { name: 'Qwen 2.5 7B Instruct', short: 'Qwen 2.5 7B', decode: 6.5, prefill: 34.0, ramFreePct: 36, capability: 91, spec: 'Q2_K/Q4_K_M • 3.5 GB+' },
+    { name: 'DeepSeek-R1 Distill 7B', short: 'DeepSeek-R1 7B', decode: 6.2, prefill: 32.0, ramFreePct: 35, capability: 92, spec: 'Q2_K/Q4_K_M • 3.5 GB+' },
+    { name: 'Google Gemma 4 12B Instruct', short: 'Gemma 4 12B', decode: 5.4, prefill: 26.0, ramFreePct: 38, capability: 95, spec: 'TQ1_0/1.5b • 3.1 GB+' }
   ];
 
   function openModelBenchmarks(clickedName) {

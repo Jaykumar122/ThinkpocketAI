@@ -2058,7 +2058,7 @@ Your mobile device is running a true 8B parameter foundation model entirely offl
     if (benchTitle) benchTitle.textContent = selected.name;
     if (benchBadge) benchBadge.textContent = selected.spec;
     if (benchSubtitle) {
-      benchSubtitle.textContent = `Highlighting ${selected.short} vs. other Thinkpocket Engine models on 8 GB ARM64 (DotProd + I8MM).`;
+      benchSubtitle.textContent = `Highlighting ${selected.short} vs. other Thinkpocket Engine models on iQOO Z7 Pro (MediaTek Dimensity 7200 • 8 GB RAM • UFS 2.0).`;
     }
 
     const chartDefs = [

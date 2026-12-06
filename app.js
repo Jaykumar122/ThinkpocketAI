@@ -2028,7 +2028,7 @@ Your mobile device is running a true 8B parameter foundation model entirely offl
   const benchBadge = document.getElementById('bench-modal-badge');
   const benchSubtitle = document.getElementById('bench-modal-subtitle');
   const benchGrid = document.getElementById('bench-charts-grid');
-  const modelCards = document.querySelectorAll('#models-container > .glass-card');
+  const benchModelCards = document.querySelectorAll('#models-container > .glass-card');
 
   const modelBenchData = [
     { name: 'SmolLM2 360M Instruct', short: 'SmolLM2 360M', decode: 34.0, prefill: 142.0, ramFreePct: 86, capability: 48, spec: 'Q4_K_M • 245 MB' },
@@ -2103,8 +2103,8 @@ Your mobile device is running a true 8B parameter foundation model entirely offl
     benchModal.classList.remove('hidden');
   }
 
-  if (benchModal && modelCards.length > 0) {
-    modelCards.forEach(card => {
+  if (benchModal && benchModelCards.length > 0) {
+    benchModelCards.forEach(card => {
       card.classList.add('cursor-pointer');
       card.setAttribute('title', 'Click to compare benchmarks');
       card.addEventListener('click', () => {

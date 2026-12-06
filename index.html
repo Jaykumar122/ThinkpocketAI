@@ -2261,6 +2261,26 @@
     </div>
   </div>
 
+  <!-- INTERACTIVE MODEL BENCHMARKS MODAL -->
+  <div id="model-bench-modal" class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-xl hidden" role="dialog" aria-modal="true" aria-labelledby="bench-modal-title">
+    <div class="glass-card p-5 sm:p-8 rounded-3xl border border-white/15 max-w-4xl w-full relative max-h-[90vh] overflow-y-auto bg-[#0b0d14]/95 shadow-2xl">
+      <button id="bench-close-btn" class="absolute top-4 right-4 text-neutral-400 hover:text-white p-2 rounded-full hover:bg-white/10 transition-colors" aria-label="Close benchmarks">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+      </button>
+
+      <div class="pr-10 mb-5">
+        <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-indigo-500/15 border border-indigo-500/30 text-indigo-300 text-[11px] font-semibold mb-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-indigo-400"></span>
+          <span id="bench-modal-badge">On-Device Benchmark Comparison</span>
+        </div>
+        <h3 id="bench-modal-title" class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">MiniCPM-V 4.7 1B Vision</h3>
+        <p id="bench-modal-subtitle" class="text-xs text-neutral-400 mt-1">Compared against other Thinkpocket Engine presets on 8 GB ARM64 (vivo I2301 • DotProd + I8MM).</p>
+      </div>
+
+      <div id="bench-charts-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></div>
+    </div>
+  </div>
+
 
   <!-- APPLE-STYLE MINIMALIST FOOTER -->
   <footer class="border-t border-white/10 py-12 px-4 sm:px-6 lg:px-8 relative z-10 bg-black text-xs text-neutral-500">
@@ -2311,6 +2331,6 @@
   </aside>
 
   <!-- Scripts -->
-  <script src="app.js?v=20261206_03" defer></script>
+  <script src="app.js?v=20261206_04" defer></script>
 </body>
 </html>

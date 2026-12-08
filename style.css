@@ -2449,6 +2449,10 @@ html, body {
   -webkit-text-size-adjust: 100%;
 }
 
+section[id] {
+  scroll-margin-top: 84px;
+}
+
 /* Touch optimization - eliminate 300ms tap delay & accidental double-tap zoom on controls */
 a, button, input, select, textarea,
 .screen-pill, .preset-chip, .sim-model-btn, .sim-spark,
